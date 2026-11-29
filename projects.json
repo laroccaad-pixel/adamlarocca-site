@@ -927,5 +927,27 @@
     "awards": [],
     "credits": [],
     "source": "larocca"
+  },
+  {
+    "slug": "nba-sba-napkins",
+    "visible": false,
+    "order": 28,
+    "client": "National Bank of Arizona",
+    "title": "SBA Beverage Napkins",
+    "category": "Financial Services / Innovative Media",
+    "agency": "R&R Partners",
+    "role": "Art Director",
+    "intro": "Over 70% of National Bank of Arizona's business is B2B. Beyond trade pubs, the bank had no good way to reach business decision makers.",
+    "sections": [],
+    "productionCredit": [],
+    "awards": [
+      "B2B ACE Award: Best Use of Innovative Media"
+    ],
+    "credits": [
+      "Creative Director: Kevin Munk",
+      "Art Director: Adam LaRocca",
+      "Copywriter: Eric Schlaugh"
+    ],
+    "source": "larocca"
   }
 ]
