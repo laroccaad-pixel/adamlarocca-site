@@ -1,6 +1,6 @@
 {
   "hero": {
-    "image": "img/azdhs/memorial-top.webp"
+    "image": "img/azdhs/ashcan-main.webp"
   },
   "lead": "Utilizing alternative media, we targeted smokers where they were practicing the very behavior we wanted to influence.",
   "body": [
@@ -21,8 +21,7 @@
           "src": "img/azdhs/ashcan.webp",
           "alt": ""
         }
-      ],
-      "pad": true
+      ]
     },
     {
       "type": "section",
