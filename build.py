@@ -88,7 +88,7 @@ SORT_UI = '<div class="sort" role="group" aria-label="Sort work"><span>Sort</spa
 DEFAULT_HERO = '<video src="video/glc-hero-1080.mp4" poster="img/glc/poster-hero-1080.webp" autoplay muted loop playsinline data-loop aria-hidden="true"></video>\n  <p class="playing"><i></i>Now playing: Belize, Grab Life</p>'
 GRID = '<figure class="logo-grid"><img src="img/logo-grid.webp" alt="Brands Adam has worked with, including Gatorade, Hertz, T-Mobile, McDonald\'s, Marriott, Toyota and Lincoln Financial" loading="lazy" width="1840" height="1300"></figure>'
 
-def build_home(items=None, workdir="work", all_work=False, outfile="index.html", hero_html=None, band_html=None, noindex=False, title="Adam LaRocca, Creative Director", path=""):
+def build_home(items=None, tagline='Forging connections between people <span class="nw">and brands.</span>', workdir="work", all_work=False, outfile="index.html", hero_html=None, band_html=None, noindex=False, title="Adam LaRocca, Creative Director", path=""):
     items = items or live
     # rhythm: 1 = wide frame, 2 = side-by-side pair
     pattern = [1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2]
@@ -109,7 +109,7 @@ def build_home(items=None, workdir="work", all_work=False, outfile="index.html",
   <div class="hero-copy">
     <h1 class="display">Adam<br>LaRocca</h1>
     <div class="hero-side">
-      <p class="solo">Forging connections between people <span class="nw">and brands.</span></p>
+      <p class="solo">{tagline}</p>
     </div>
   </div>
 </header>
@@ -362,7 +362,7 @@ def build_industry():
             build_case(p, items[(k + 1) % len(items)], hidden=True, home_file=v["slug"] + ".html", outdir=wd, all_work=True)
         cols = "".join(f'<div><h3>{E(g["title"])}</h3><ul>' + "".join(f"<li>{E(b)}</li>" for b in g["brands"]) + "</ul></div>" for g in v["band"]["groups"])
         band = f'<div class="brand-band"><h2 class="display">{E(v["band"]["title"])}</h2><div class="bb-cols">{cols}</div></div>'
-        build_home(items, wd, True, v["slug"] + ".html", hero, band, noindex=True, title=v["title"], path=v["slug"])
+        build_home(items, v.get("tagline") or 'Forging connections between people <span class="nw">and brands.</span>', wd, True, v["slug"] + ".html", hero, band, noindex=True, title=v["title"], path=v["slug"])
         print("industry:", v["slug"], len(items))
 
 if __name__ == "__main__":
