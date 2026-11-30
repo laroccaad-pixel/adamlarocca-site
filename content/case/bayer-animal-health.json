@@ -1,7 +1,6 @@
 {
   "hero": {
-    "video": "video/bayer-hero.mp4",
-    "poster": "img/bayer/poster-hero.webp"
+    "image": "https://i.vimeocdn.com/video/691239514-6cd24b7d7976731b18072147088cf61038656e68b5f04741531fbc338b9a8725-d_1920?region=us"
   },
   "lead": "",
   "body": [],
