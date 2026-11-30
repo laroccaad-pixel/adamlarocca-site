@@ -238,6 +238,14 @@ def module(m, pre):
         ar = f' style="--ar:{m["ar"]}"' if m.get("ar") else ""
         if m.get("space"): ar += f' data-space="{m["space"]}"' 
         return f'<div class="media m-{m["layout"]}{anchor}"{ar}>' + "".join(fig(i, pre) for i in m["items"]) + "</div>"
+    if t == "adpage" and m.get("half"):
+        v = lambda f, w, h: f'<video src="{pre}{f}" width="{w}" height="{h}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
+        sk = lambda n, cls="": "".join(f'<i class="sk{cls}" style="width:{w}%"></i>' for w in n)
+        return f'''<div class="adpage" role="img" aria-label="{E(m.get("alt","Banner ads in a web page"))}"><div class="ap-bar"></div><div class="ap-body">
+  <div class="ap-nav"><i class="sk logo"></i><span>{sk([9,7,8,6])}</span></div>
+  <div class="ap-cols"><div class="ap-main"><i class="sk h"></i><i class="sk h" style="width:62%"></i><div class="ap-hero"></div>{sk([100,96,98,91,64])}<div class="ap-ad mr ap-inline">{v(m["inline"],300,250)}</div>{sk([100,94,97,88,99,72,95,60])}</div>
+  <aside class="ap-rail"><div class="ap-ad hp">{v(m["half"],300,600)}</div>{sk([90,100,80])}</aside></div>
+</div></div>'''
     if t == "adpage":
         v = lambda f, w, h: f'<video src="{pre}{f}" width="{w}" height="{h}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
         sk = lambda n, cls="": "".join(f'<i class="sk{cls}" style="width:{w}%"></i>' for w in n)
@@ -295,7 +303,9 @@ def build_case(p, nxt, hidden=False):
     prod_html = "".join((f'<p class="prod">{E(x)}</p>' if x else '<p class="prod sp" aria-hidden="true"></p>') for x in (pc if isinstance(pc, list) else ([pc] if pc else [])))
     hero_media = (f'<video src="{pre}{hero["video"]}" poster="{pre}{hero["poster"]}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
                   if hero.get("video") else f'<img src="{"" if hero["image"].startswith("http") else pre}{hero["image"]}" alt="" fetchpriority="high">')
-    page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, cs["lead"], noindex=hidden,
+    intro_html = (f'''<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{E(b)}</p>" for b in cs["body"])}</div></section>''' if cs.get("lead") else "")
+    desc = cs.get("lead") or next((m.get("body") for m in cs["modules"] if m.get("body")), p["client"])
+    page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, desc, noindex=hidden,
                 og_img=(f'img/og/{p["slug"]}.jpg' if os.path.exists(f'site/img/og/{p["slug"]}.jpg') else None), path=f'work/{p["slug"]}') + nav(pre, "work") + f'''
 <header class="cs-hero{(' tint-' + cs['hero']['tint']) if cs.get('hero',{}).get('tint') else ''}">
   {hero_media}
@@ -306,7 +316,7 @@ def build_case(p, nxt, hidden=False):
   </div>
 </header>
 <main>
-<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{E(b)}</p>" for b in cs["body"])}</div></section>
+{intro_html}
 {mods}
 <section class="cs-credits">
   <div><h2 class="display">Credits</h2>{prod_html}<div class="cs-awards">{award_chips}</div></div>
