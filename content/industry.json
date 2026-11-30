@@ -1,0 +1,48 @@
+[
+  {
+    "slug": "healthfinance",
+    "title": "Adam LaRocca, Creative Director: Healthcare & Finance",
+    "items": [
+      "chp-get-going",
+      "bayer-animal-health",
+      "azdhs-tobacco-cessation",
+      "lincoln-financial",
+      "nba-sba-napkins"
+    ],
+    "hero": {
+      "image": "img/chp/hero-home.webp",
+      "playing": "Now playing: Capital Health Plan, New Family Cook"
+    },
+    "band": {
+      "title": "Healthcare, Pharma & Finance Brand Experience",
+      "groups": [
+        {
+          "title": "Healthcare / Pharma",
+          "brands": [
+            "Bayer Animal Health",
+            "FSU Health",
+            "Capital Health Plan",
+            "Essilor",
+            "Blue Cross Blue Shield of AZ",
+            "AZ Department of Health Services",
+            "Tampa General Hospital (TGH)",
+            "Tallahassee Memorial HealthCare (TMH)",
+            "RBOI Institute"
+          ]
+        },
+        {
+          "title": "Financial",
+          "brands": [
+            "Lincoln Financial",
+            "H&R Block",
+            "National Bank of Arizona",
+            "First Federal Bank",
+            "Capital City Bank",
+            "C&N Bank",
+            "MidSouth Bank"
+          ]
+        }
+      ]
+    }
+  }
+]

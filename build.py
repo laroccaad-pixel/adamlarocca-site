@@ -41,8 +41,8 @@ def head(title, pre, desc, noindex=False, og_img=None, path=""):
 </head>
 <body>'''
 
-def nav(pre, current=""):
-    home = pre + "index.html"
+def nav(pre, current="", home_file="index.html"):
+    home = pre + home_file
     cur = lambda k: ' aria-current="page"' if k == current else ""
     return f'''<nav class="nav" aria-label="Main">
   <a class="mark" href="{home}" aria-label="Adam LaRocca, home">AL</a>
@@ -85,22 +85,27 @@ def frame(p, i, pre=""):
 SHOW_SORT = False  # sort feature parked; flip to True to bring it back
 SORT_UI = '<div class="sort" role="group" aria-label="Sort work"><span>Sort</span><button aria-pressed="true" data-sort="">Featured</button><button aria-pressed="false" data-sort="client">Client</button><button aria-pressed="false" data-sort="category">Category</button><button aria-pressed="false" data-sort="agency">Agency</button></div>'
 
-def build_home():
+DEFAULT_HERO = '<video src="video/glc-hero-1080.mp4" poster="img/glc/poster-hero-1080.webp" autoplay muted loop playsinline data-loop aria-hidden="true"></video>\n  <p class="playing"><i></i>Now playing: Belize, Grab Life</p>'
+GRID = '<figure class="logo-grid"><img src="img/logo-grid.webp" alt="Brands Adam has worked with, including Gatorade, Hertz, T-Mobile, McDonald\'s, Marriott, Toyota and Lincoln Financial" loading="lazy" width="1840" height="1300"></figure>'
+
+def build_home(items=None, outfile="index.html", hero_html=None, band_html=None, noindex=False, title="Adam LaRocca, Creative Director", path=""):
+    items = items or live
     # rhythm: 1 = wide frame, 2 = side-by-side pair
     pattern = [1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2]
     out, i = [], 0
     for n in pattern:
-        if i >= len(live): break
-        if n == 1 or i + 1 >= len(live):
-            out.append(frame(live[i], i)); i += 1
+        if i >= len(items): break
+        if n == 1 or i + 1 >= len(items):
+            out.append(frame(items[i], i)); i += 1
         else:
-            out.append('<div class="split">' + frame(live[i], i) + frame(live[i+1], i+1) + '</div>'); i += 2
-    while i < len(live): out.append(frame(live[i], i)); i += 1
+            out.append('<div class="split">' + frame(items[i], i) + frame(items[i+1], i+1) + '</div>'); i += 2
+    while i < len(items): out.append(frame(items[i], i)); i += 1
     about = open(os.path.join(ROOT, "about.txt")).read().strip().split("\n\n")
-    page = head("Adam LaRocca, Creative Director", "", "Creative Director. Simple ideas that spark emotion and forge connection.", og_img="img/og/home.jpg") + nav("", "") + f'''
+    hero_html = hero_html or DEFAULT_HERO
+    band_html = band_html or GRID
+    page = head(title, "", "Creative Director. Simple ideas that spark emotion and forge connection.", noindex=noindex, og_img="img/og/home.jpg", path=path) + nav("", "", outfile) + f'''
 <header class="hero" id="top">
-  <video src="video/glc-hero-1080.mp4" poster="img/glc/poster-hero-1080.webp" autoplay muted loop playsinline data-loop aria-hidden="true"></video>
-  <p class="playing"><i></i>Now playing: Belize, Grab Life</p>
+  {hero_html}
   <div class="hero-copy">
     <h1 class="display">Adam<br>LaRocca</h1>
     <div class="hero-side">
@@ -110,7 +115,7 @@ def build_home():
 </header>
 <main>
 <section class="reel" id="work" aria-labelledby="work-h">
-  <div class="reel-head"><h2 id="work-h">Selected work</h2>{SORT_UI if SHOW_SORT else f"<span>{len(live)} projects</span>"}</div>
+  <div class="reel-head"><h2 id="work-h">Selected work</h2>{SORT_UI if SHOW_SORT else f"<span>{len(items)} projects</span>"}</div>
   <div class="reel-list">{"".join(out)}</div>
 </section>
 <section class="about" id="about">
@@ -122,11 +127,11 @@ def build_home():
     <div class="chips"><span>Cannes Lions</span><span>The One Show</span><span>Effies</span><span>Clios</span><span>Webbys</span><span>Graphis</span></div>
     <div class="chips chips-sub"><span>B2B ACE Awards</span><span>Adrian Awards</span><span>Magellan Awards</span><span>Flagler Awards</span></div>
   </div>
-  <figure class="logo-grid"><img src="img/logo-grid.webp" alt="Brands Adam has worked with, including Gatorade, Hertz, T-Mobile, McDonald's, Marriott, Toyota and Lincoln Financial" loading="lazy" width="1840" height="1300"></figure>
+  {band_html}
 </section>
 </main>
 ''' + footer("")
-    open(os.path.join(SITE, "index.html"), "w").write(page)
+    open(os.path.join(SITE, outfile), "w").write(page)
 
 # ---------------- case studies ----------------
 def fig(item, pre, eager=False):
@@ -342,9 +347,24 @@ def preview_groups(hidden):
     if rest: out.append('<h2>Other</h2><ol>' + "".join(f"<li>{link(p)}</li>" for p in rest) + "</ol>")
     return "".join(out)
 
+def build_industry():
+    """Industry-specific homepages from content/industry.json (unlisted, noindex)."""
+    fp = os.path.join(ROOT, "content", "industry.json")
+    if not os.path.exists(fp): return
+    bys = {p["slug"]: p for p in projects}
+    for v in json.load(open(fp)):
+        items = [bys[s] for s in v["items"]]
+        hero = (f'<img src="{v["hero"]["image"]}" alt="" fetchpriority="high">'
+                f'<p class="playing"><i></i>{E(v["hero"]["playing"])}</p>')
+        cols = "".join(f'<div><h3>{E(g["title"])}</h3><ul>' + "".join(f"<li>{E(b)}</li>" for b in g["brands"]) + "</ul></div>" for g in v["band"]["groups"])
+        band = f'<div class="brand-band"><h2 class="display">{E(v["band"]["title"])}</h2><div class="bb-cols">{cols}</div></div>'
+        build_home(items, v["slug"] + ".html", hero, band, noindex=True, title=v["title"], path=v["slug"])
+        print("industry:", v["slug"], len(items))
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(SITE, "work"), exist_ok=True)
     build_home()
+    build_industry()
     for i, p in enumerate(live):
         if has_case(p["slug"]):
             build_case(p, live[(i + 1) % len(live)])
