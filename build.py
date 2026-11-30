@@ -55,11 +55,11 @@ def nav(pre, current="", home_file="index.html"):
   <p>Creative Director. Tallahassee, FL.</p>
 </div>'''
 
-def footer(pre):
+def footer(pre, all_work=False):
     return f'''<footer class="foot" id="contact">
   <h2 class="display">Let's make people<br>feel something.</h2>
   <div class="foot-row">
-    <a href="mailto:larocca.ad@gmail.com">larocca.ad@gmail.com</a><a href="https://www.linkedin.com/in/alarocca/" target="_blank" rel="noopener">LinkedIn</a><a href="{pre}LaRocca_Resume.pdf" target="_blank" rel="noopener">Resumé (PDF)</a>
+    <a href="mailto:larocca.ad@gmail.com">larocca.ad@gmail.com</a><a href="https://www.linkedin.com/in/alarocca/" target="_blank" rel="noopener">LinkedIn</a><a href="{pre}LaRocca_Resume.pdf" target="_blank" rel="noopener">Resumé (PDF)</a>{f'<a href="{pre}index.html">All Work</a>' if all_work else ''}
   </div>
   <small>© 2026 Adam LaRocca</small>
 </footer>
@@ -69,9 +69,9 @@ def footer(pre):
 </html>'''
 
 # ---------------- homepage ----------------
-def frame(p, i, pre=""):
+def frame(p, i, pre="", workdir="work"):
     c = cards[p["slug"]]
-    href = f'{pre}work/{p["slug"]}.html' if has_case(p["slug"]) else "#"
+    href = f'{pre}{workdir}/{p["slug"]}.html' if has_case(p["slug"]) else "#"
     tint = f' tint-{c["tint"]}' if c.get("tint") else ""
     ttl = "<br>".join(E(x) for x in c["title"].split("\n")) if c.get("title") else E(p["title"])
     ag = p.get("agency", c["agency"]).split(" + ")[0].replace(" (OMC)", "")
@@ -88,7 +88,7 @@ SORT_UI = '<div class="sort" role="group" aria-label="Sort work"><span>Sort</spa
 DEFAULT_HERO = '<video src="video/glc-hero-1080.mp4" poster="img/glc/poster-hero-1080.webp" autoplay muted loop playsinline data-loop aria-hidden="true"></video>\n  <p class="playing"><i></i>Now playing: Belize, Grab Life</p>'
 GRID = '<figure class="logo-grid"><img src="img/logo-grid.webp" alt="Brands Adam has worked with, including Gatorade, Hertz, T-Mobile, McDonald\'s, Marriott, Toyota and Lincoln Financial" loading="lazy" width="1840" height="1300"></figure>'
 
-def build_home(items=None, outfile="index.html", hero_html=None, band_html=None, noindex=False, title="Adam LaRocca, Creative Director", path=""):
+def build_home(items=None, workdir="work", all_work=False, outfile="index.html", hero_html=None, band_html=None, noindex=False, title="Adam LaRocca, Creative Director", path=""):
     items = items or live
     # rhythm: 1 = wide frame, 2 = side-by-side pair
     pattern = [1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2]
@@ -96,10 +96,10 @@ def build_home(items=None, outfile="index.html", hero_html=None, band_html=None,
     for n in pattern:
         if i >= len(items): break
         if n == 1 or i + 1 >= len(items):
-            out.append(frame(items[i], i)); i += 1
+            out.append(frame(items[i], i, "", workdir)); i += 1
         else:
-            out.append('<div class="split">' + frame(items[i], i) + frame(items[i+1], i+1) + '</div>'); i += 2
-    while i < len(items): out.append(frame(items[i], i)); i += 1
+            out.append('<div class="split">' + frame(items[i], i, "", workdir) + frame(items[i+1], i+1, "", workdir) + '</div>'); i += 2
+    while i < len(items): out.append(frame(items[i], i, "", workdir)); i += 1
     about = open(os.path.join(ROOT, "about.txt")).read().strip().split("\n\n")
     hero_html = hero_html or DEFAULT_HERO
     band_html = band_html or GRID
@@ -130,7 +130,7 @@ def build_home(items=None, outfile="index.html", hero_html=None, band_html=None,
   {band_html}
 </section>
 </main>
-''' + footer("")
+''' + footer("", all_work)
     open(os.path.join(SITE, outfile), "w").write(page)
 
 # ---------------- case studies ----------------
@@ -286,7 +286,7 @@ def module(m, pre):
   <div class="rail-controls"><span>{len(m["items"])} {noun}. Swipe or use the arrows.</span><div><button data-dir="-1" aria-label="Previous">&#8592;</button><button data-dir="1" aria-label="Next">&#8594;</button></div></div></div>'''
     raise ValueError(t)
 
-def build_case(p, nxt, hidden=False):
+def build_case(p, nxt, hidden=False, home_file="index.html", outdir="work", all_work=False):
     pre = "../"
     cs = json.load(open(os.path.join(ROOT, "content", "case", p["slug"] + ".json")))
     c = cards[p["slug"]]
@@ -302,7 +302,7 @@ def build_case(p, nxt, hidden=False):
     credits = "".join(f'<li class="{"me" if "Adam LaRocca" in cr else ""}"><b>{E(cr.split(":")[0])}</b>{E(cr.split(":",1)[1].strip())}</li>' for cr in p["credits"])
     award_chips = "".join(f"<span>{E(a)}</span>" for a in awards)
     nc = cards[nxt["slug"]]
-    nhref = f'{nxt["slug"]}.html' if has_case(nxt["slug"]) else "../index.html#work"
+    nhref = f'{nxt["slug"]}.html' if has_case(nxt["slug"]) else f"../{home_file}#work"
     hero = cs["hero"]
     pc = cs.get("productionCredit", "")
     prod_html = "".join((f'<p class="prod">{E(x)}</p>' if x else '<p class="prod sp" aria-hidden="true"></p>') for x in (pc if isinstance(pc, list) else ([pc] if pc else [])))
@@ -311,7 +311,7 @@ def build_case(p, nxt, hidden=False):
     intro_html = (f'''<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{E(b)}</p>" for b in cs["body"])}</div></section>''' if cs.get("lead") else "")
     desc = cs.get("lead") or next((m.get("body") for m in cs["modules"] if m.get("body")), p["client"])
     page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, desc, noindex=hidden,
-                og_img=(f'img/og/{p["slug"]}.jpg' if os.path.exists(f'site/img/og/{p["slug"]}.jpg') else None), path=f'work/{p["slug"]}') + nav(pre, "work") + f'''
+                og_img=(f'img/og/{p["slug"]}.jpg' if os.path.exists(f'site/img/og/{p["slug"]}.jpg') else None), path=f'work/{p["slug"]}') + nav(pre, "work", home_file) + f'''
 <header class="cs-hero{(' tint-' + cs['hero']['tint']) if cs.get('hero',{}).get('tint') else ''}">
   {hero_media}
   <div class="cs-hero-copy">
@@ -329,8 +329,9 @@ def build_case(p, nxt, hidden=False):
 </section>
 <a class="next" href="{nhref}"><img src="{nc.get("imgUrl") or pre + "img/" + nc["img"] + ".webp"}" alt="" loading="lazy"><div><p class="kicker">Next project</p><h2 class="display">{E(nxt["title"])}</h2><p class="kicker">{E(nxt["client"])}</p></div></a>
 </main>
-''' + footer(pre)
-    open(os.path.join(SITE, "work", p["slug"] + ".html"), "w").write(page)
+''' + footer(pre, all_work)
+    os.makedirs(os.path.join(SITE, outdir), exist_ok=True)
+    open(os.path.join(SITE, outdir, p["slug"] + ".html"), "w").write(page)
 
 def preview_groups(hidden):
     """Hidden pages grouped per content/preview.json; anything unlisted lands under Other."""
@@ -354,11 +355,14 @@ def build_industry():
     bys = {p["slug"]: p for p in projects}
     for v in json.load(open(fp)):
         items = [bys[s] for s in v["items"]]
-        hero = (f'<img src="{v["hero"]["image"]}" alt="" fetchpriority="high">'
-                f'<p class="playing"><i></i>{E(v["hero"]["playing"])}</p>')
+        hero = f'<img src="{v["hero"]["image"]}" alt="" fetchpriority="high">'
+        if v["hero"].get("playing"): hero += f'<p class="playing"><i></i>{E(v["hero"]["playing"])}</p>'
+        wd = v["slug"] + "-work"
+        for k, p in enumerate(items):
+            build_case(p, items[(k + 1) % len(items)], hidden=True, home_file=v["slug"] + ".html", outdir=wd, all_work=True)
         cols = "".join(f'<div><h3>{E(g["title"])}</h3><ul>' + "".join(f"<li>{E(b)}</li>" for b in g["brands"]) + "</ul></div>" for g in v["band"]["groups"])
         band = f'<div class="brand-band"><h2 class="display">{E(v["band"]["title"])}</h2><div class="bb-cols">{cols}</div></div>'
-        build_home(items, v["slug"] + ".html", hero, band, noindex=True, title=v["title"], path=v["slug"])
+        build_home(items, wd, True, v["slug"] + ".html", hero, band, noindex=True, title=v["title"], path=v["slug"])
         print("industry:", v["slug"], len(items))
 
 if __name__ == "__main__":
