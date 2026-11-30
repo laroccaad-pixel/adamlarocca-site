@@ -958,5 +958,30 @@
       "Copywriter: Eric Schlaugh"
     ],
     "source": "larocca"
+  },
+  {
+    "slug": "chp-get-going",
+    "visible": false,
+    "order": 29,
+    "client": "Capital Health Plan",
+    "title": "Get Going",
+    "category": "Healthcare / Insurance",
+    "agency": "The Mitchells Agency",
+    "role": "Creative Director",
+    "intro": "Capital Health Plan is a trusted health care provider and insurer, with quality service and a top-tier network. That made our job easy. We just had to tell people they had nothing to worry about, as long as they enroll with CHP.",
+    "sections": [
+      {
+        "title": "Get Going Social Animations",
+        "body": ""
+      }
+    ],
+    "productionCredit": [],
+    "awards": [],
+    "credits": [
+      "Chief Creative Officer: Erich Stefanovich",
+      "Creative Director: Adam LaRocca",
+      "Motion GFX: Ryndrick Gaines"
+    ],
+    "source": "chat"
   }
 ]
