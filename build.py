@@ -327,6 +327,21 @@ def build_case(p, nxt, hidden=False):
 ''' + footer(pre)
     open(os.path.join(SITE, "work", p["slug"] + ".html"), "w").write(page)
 
+def preview_groups(hidden):
+    """Hidden pages grouped per content/preview.json; anything unlisted lands under Other."""
+    gp = os.path.join(ROOT, "content", "preview.json")
+    groups = json.load(open(gp)) if os.path.exists(gp) else []
+    by = {p["slug"]: p for p in hidden}
+    link = lambda p: f'<a href="work/{p["slug"]}.html">{E(p["client"])}: {E(p["title"])}</a>'
+    used, out = set(), []
+    for g in groups:
+        items = [by[s] for s in g["items"] if s in by]
+        used.update(p["slug"] for p in items)
+        if items: out.append(f'<h2>{E(g["title"])}</h2><ol>' + "".join(f"<li>{link(p)}</li>" for p in items) + "</ol>")
+    rest = [p for p in hidden if p["slug"] not in used]
+    if rest: out.append('<h2>Other</h2><ol>' + "".join(f"<li>{link(p)}</li>" for p in rest) + "</ol>")
+    return "".join(out)
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(SITE, "work"), exist_ok=True)
     build_home()
@@ -341,6 +356,6 @@ if __name__ == "__main__":
             build_case(p, live[0], hidden=True)
     with open(os.path.join(SITE, "preview.html"), "w") as f:
         f.write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Hidden previews</title>'
-                '<style>body{font:16px system-ui;background:#0D1B2A;color:#F3F5F8;padding:40px}a{color:#FFC83D;display:block;margin:8px 0}</style>'
-                '<h1>Hidden case studies</h1>' + "".join(f'<a href="work/{p["slug"]}.html">{E(p["client"])}: {E(p["title"])}</a>' for p in hidden))
+                '<style>body{font:16px system-ui;background:#0D1B2A;color:#F3F5F8;padding:40px}a{color:#FFC83D}h2{font-size:18px;margin:32px 0 8px;color:#F3F5F8}ol{margin:0;padding-left:24px}li{margin:8px 0;color:#9AA8B8}</style>'
+                '<h1>Hidden case studies</h1>' + preview_groups(hidden))
     print("home:", len(live), "projects;", len(hidden), "hidden previews")
