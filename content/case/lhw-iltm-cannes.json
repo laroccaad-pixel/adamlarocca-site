@@ -34,20 +34,6 @@
       ]
     },
     {
-      "type": "images",
-      "layout": "pair",
-      "items": [
-        {
-          "src": "img/lhw/interior3.webp",
-          "alt": ""
-        },
-        {
-          "src": "img/lhw/interior4.webp",
-          "alt": ""
-        }
-      ]
-    },
-    {
       "type": "section",
       "title": "The Rotunda",
       "body": ""
