@@ -124,7 +124,7 @@
   "azdhs-tobacco-cessation": {
     "role": "Art Director",
     "agency": "R&R Partners",
-    "img": "azdhs/ashcan-main"
+    "img": "azdhs/ashcan"
   },
   "laclede-gas": {
     "role": "Associate Creative Director",
@@ -143,16 +143,5 @@
     "agency": "22squared",
     "img": "",
     "imgUrl": "https://i.vimeocdn.com/video/141756962-5880892366d5d080a4ac3b9e138ab7341ac0baf4ed215f98f8cf83da146ee63b-d_1920?region=us"
-  },
-  "nba-sba-napkins": {
-    "img": "nba/referral",
-    "role": "Art Director",
-    "agency": "R&R Partners"
-  },
-  "chp-get-going": {
-    "img": "pwffl-card",
-    "imgUrl": "https://i.ytimg.com/vi/k1nADcACBkU/maxresdefault.jpg",
-    "role": "Creative Director",
-    "agency": "The Mitchells Agency"
   }
 }

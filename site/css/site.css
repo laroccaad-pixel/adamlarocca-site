@@ -384,29 +384,3 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 .reel-group:first-child{margin-top:0}
 .reel-list.sorting{opacity:0;transition:opacity .18s}
 .reel-list{transition:opacity .18s}
-
-.ap-ad.hp{max-width:300px}
-.ap-main .ap-ad.ap-inline{margin:22px 0 24px}
-main > .cs-section:first-child{padding-top:clamp(72px,14vh,160px)}
-.brand-band{grid-column:1/-1;margin:clamp(40px,7vh,80px) 0 0;padding-top:clamp(32px,5vh,56px);border-top:1px solid rgba(243,245,248,.12)}
-.brand-band h2{font-size:clamp(32px,3.6vw,56px);max-width:none;margin-bottom:clamp(24px,4vh,40px)}
-.bb-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px)}
-.bb-cols h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-bottom:14px;font-weight:600}
-.bb-cols ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
-.bb-cols li{color:var(--soft);font-size:17px;padding:7px 0;border-bottom:1px solid rgba(243,245,248,.08);break-inside:avoid}
-@media (max-width:900px){.bb-cols{grid-template-columns:1fr}}
-@media (max-width:520px){.bb-cols ul{columns:1}}
-.flipgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:row dense}
-.fg-cell{position:relative;aspect-ratio:1517/2000;overflow:hidden;border-radius:4px;background:#0a1624}
-.fg-wide{grid-column:span 2;aspect-ratio:auto}
-.fg-cell>img,.fg-cell>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.fg-flip{perspective:1400px;overflow:visible;background:none;cursor:pointer;outline:none}
-.fg-inner{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
-.fg-face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px}
-.fg-back{transform:rotateY(180deg)}
-@media (hover:hover){.fg-flip:hover .fg-inner,.fg-flip:focus-visible .fg-inner{transform:rotateY(180deg)}}
-@media (hover:none){.fg-flip.on .fg-inner{transform:rotateY(180deg)}}
-.fg-banners{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:12px}
-.fg-banners img{display:block;width:auto;max-width:min(300px,100%);height:auto;max-height:calc(50% - 8px);object-fit:contain}
-@media (max-width:700px){.flipgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fg-wide{aspect-ratio:1668/1080}.fg-banners{grid-column:span 2;aspect-ratio:auto;gap:12px;padding:16px 8px}.fg-banners img{max-height:none}}
-@media (prefers-reduced-motion:reduce){.fg-inner{transition:none}}
