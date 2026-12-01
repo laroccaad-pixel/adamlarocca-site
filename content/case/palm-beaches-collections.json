@@ -71,12 +71,6 @@
       "noun": "print ads",
       "items": [
         {
-          "src": "img/palm/beachcouple2.webp"
-        },
-        {
-          "src": "img/palm/family2.webp"
-        },
-        {
           "src": "img/palm/sports2.webp"
         },
         {
@@ -84,9 +78,6 @@
         },
         {
           "src": "img/palm/spa2.webp"
-        },
-        {
-          "src": "img/palm/culinarylgbtq.webp"
         }
       ],
       "aspect": "3/4"
@@ -146,19 +137,10 @@
       "noun": "print ads",
       "items": [
         {
-          "src": "img/palm/dtpb-0285-btsx-pillar1-conventions-culinary.webp"
-        },
-        {
           "src": "img/palm/dtpb-0285-btsx-pillar1-travel-culinary.webp"
         },
         {
           "src": "img/palm/dtpb-0285-btsx-pillar2-multicultural-accessibility.webp"
-        },
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar3-sciences-wellness.webp"
-        },
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar4-finance-artsculture.webp"
         },
         {
           "src": "img/palm/dtpb-0285-btsx-pillar5-sustainability-agribusiness.webp"
