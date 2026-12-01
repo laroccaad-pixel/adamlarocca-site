@@ -836,7 +836,7 @@
     "visible": false,
     "order": 24,
     "client": "Arizona Department of Health Services",
-    "title": "Tobacco Cessation",
+    "title": "Cessation",
     "category": "Public Health / Alt Media",
     "agency": "R&R Partners",
     "role": "Art Director",
@@ -853,7 +853,11 @@
     ],
     "productionCredit": [],
     "awards": [],
-    "credits": [],
+    "credits": [
+      "Creative Director: Kevin Munk",
+      "Art Director: Adam LaRocca",
+      "Copywriter: Eric Schlaugh"
+    ],
     "source": "larocca"
   },
   {
@@ -888,24 +892,29 @@
     "sections": [
       {
         "title": "Seresto TV",
-        "body": ""
+        "body": "Playing off the circular nature of the Seresto collar, we highlighted the reciprocal love people and pets have for one another."
       },
       {
         "title": "K9 Advantix II TV",
-        "body": ""
+        "body": "For K9 Advantix II, we created two characters, neighbors having a casual conversation about flea and tick protection. They just happen to be talking dogs. A unique combination of 3D and 2D animation enabled us to give these dogs their voice."
       },
       {
-        "title": "K9 Advantix II Pre-roll",
+        "title": "K9 Advantix II Pre‑roll & Digital",
         "body": ""
       }
     ],
     "productionCredit": [
       "K9 Advantix II Director: Dean Blumberg",
       "Production Partner: Bouffant",
-      "Effects: MPC LA"
+      "Effects Partner: MPC LA"
     ],
     "awards": [],
-    "credits": [],
+    "credits": [
+      "Group Creative Director: Jeff Berney",
+      "Group Creative Director: Stephen Martin",
+      "Associate Creative Director: Adam LaRocca",
+      "Associate Creative Director: Michael Bourne"
+    ],
     "source": "larocca"
   },
   {
@@ -929,5 +938,55 @@
     "awards": [],
     "credits": [],
     "source": "larocca"
+  },
+  {
+    "slug": "nba-sba-napkins",
+    "visible": false,
+    "order": 28,
+    "client": "National Bank of Arizona",
+    "title": "SBA Beverage Napkins",
+    "category": "Financial Services / Innovative Media",
+    "agency": "R&R Partners",
+    "role": "Art Director",
+    "intro": "Over 70% of National Bank of Arizona's business is B2B. Beyond trade pubs, the bank had no good way to reach business decision makers.",
+    "sections": [],
+    "productionCredit": [],
+    "awards": [
+      "B2B ACE Award: Best Use of Innovative Media"
+    ],
+    "credits": [
+      "Creative Director: Kevin Munk",
+      "Art Director: Adam LaRocca",
+      "Copywriter: Eric Schlaugh"
+    ],
+    "source": "larocca"
+  },
+  {
+    "slug": "chp-get-going",
+    "visible": false,
+    "order": 29,
+    "client": "Capital Health Plan",
+    "title": "Get Going",
+    "category": "Healthcare / Insurance",
+    "agency": "The Mitchells Agency",
+    "role": "Creative Director",
+    "intro": "Capital Health Plan is a trusted health care provider and insurer, with quality service and a top-tier network. That made our job easy. We just had to tell people they had nothing to worry about, as long as they enroll with CHP.",
+    "sections": [
+      {
+        "title": "Social Animations",
+        "body": ""
+      }
+    ],
+    "productionCredit": [
+      "Director: Erich Stefanovich",
+      "Production Partner: Orange Video"
+    ],
+    "awards": [],
+    "credits": [
+      "Chief Creative Officer: Erich Stefanovich",
+      "Creative Director: Adam LaRocca",
+      "Motion GFX: Ryndrick Gaines"
+    ],
+    "source": "chat"
   }
 ]

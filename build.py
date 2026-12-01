@@ -41,8 +41,8 @@ def head(title, pre, desc, noindex=False, og_img=None, path=""):
 </head>
 <body>'''
 
-def nav(pre, current=""):
-    home = pre + "index.html"
+def nav(pre, current="", home_file="index.html"):
+    home = pre + home_file
     cur = lambda k: ' aria-current="page"' if k == current else ""
     return f'''<nav class="nav" aria-label="Main">
   <a class="mark" href="{home}" aria-label="Adam LaRocca, home">AL</a>
@@ -55,11 +55,11 @@ def nav(pre, current=""):
   <p>Creative Director. Tallahassee, FL.</p>
 </div>'''
 
-def footer(pre):
+def footer(pre, all_work=False):
     return f'''<footer class="foot" id="contact">
   <h2 class="display">Let's make people<br>feel something.</h2>
   <div class="foot-row">
-    <a href="mailto:larocca.ad@gmail.com">larocca.ad@gmail.com</a><a href="https://www.linkedin.com/in/alarocca/" target="_blank" rel="noopener">LinkedIn</a><a href="{pre}LaRocca_Resume.pdf" target="_blank" rel="noopener">Resumé (PDF)</a>
+    <a href="mailto:larocca.ad@gmail.com">larocca.ad@gmail.com</a><a href="https://www.linkedin.com/in/alarocca/" target="_blank" rel="noopener">LinkedIn</a><a href="{pre}LaRocca_Resume.pdf" target="_blank" rel="noopener">Resumé (PDF)</a>{f'<a href="{pre}index.html">All Work</a>' if all_work else ''}
   </div>
   <small>© 2026 Adam LaRocca</small>
 </footer>
@@ -69,9 +69,9 @@ def footer(pre):
 </html>'''
 
 # ---------------- homepage ----------------
-def frame(p, i, pre=""):
+def frame(p, i, pre="", workdir="work"):
     c = cards[p["slug"]]
-    href = f'{pre}work/{p["slug"]}.html' if has_case(p["slug"]) else "#"
+    href = f'{pre}{workdir}/{p["slug"]}.html' if has_case(p["slug"]) else "#"
     tint = f' tint-{c["tint"]}' if c.get("tint") else ""
     ttl = "<br>".join(E(x) for x in c["title"].split("\n")) if c.get("title") else E(p["title"])
     ag = p.get("agency", c["agency"]).split(" + ")[0].replace(" (OMC)", "")
@@ -85,32 +85,37 @@ def frame(p, i, pre=""):
 SHOW_SORT = False  # sort feature parked; flip to True to bring it back
 SORT_UI = '<div class="sort" role="group" aria-label="Sort work"><span>Sort</span><button aria-pressed="true" data-sort="">Featured</button><button aria-pressed="false" data-sort="client">Client</button><button aria-pressed="false" data-sort="category">Category</button><button aria-pressed="false" data-sort="agency">Agency</button></div>'
 
-def build_home():
+DEFAULT_HERO = '<video src="video/glc-hero-1080.mp4" poster="img/glc/poster-hero-1080.webp" autoplay muted loop playsinline data-loop aria-hidden="true"></video>\n  <p class="playing"><i></i>Now playing: Belize, Grab Life</p>'
+GRID = '<figure class="logo-grid"><img src="img/logo-grid.webp" alt="Brands Adam has worked with, including Gatorade, Hertz, T-Mobile, McDonald\'s, Marriott, Toyota and Lincoln Financial" loading="lazy" width="1840" height="1300"></figure>'
+
+def build_home(items=None, tagline='Forging connections between people <span class="nw">and brands.</span>', workdir="work", all_work=False, outfile="index.html", hero_html=None, band_html=None, noindex=False, title="Adam LaRocca, Creative Director", path=""):
+    items = items or live
     # rhythm: 1 = wide frame, 2 = side-by-side pair
     pattern = [1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2]
     out, i = [], 0
     for n in pattern:
-        if i >= len(live): break
-        if n == 1 or i + 1 >= len(live):
-            out.append(frame(live[i], i)); i += 1
+        if i >= len(items): break
+        if n == 1 or i + 1 >= len(items):
+            out.append(frame(items[i], i, "", workdir)); i += 1
         else:
-            out.append('<div class="split">' + frame(live[i], i) + frame(live[i+1], i+1) + '</div>'); i += 2
-    while i < len(live): out.append(frame(live[i], i)); i += 1
+            out.append('<div class="split">' + frame(items[i], i, "", workdir) + frame(items[i+1], i+1, "", workdir) + '</div>'); i += 2
+    while i < len(items): out.append(frame(items[i], i, "", workdir)); i += 1
     about = open(os.path.join(ROOT, "about.txt")).read().strip().split("\n\n")
-    page = head("Adam LaRocca, Creative Director", "", "Creative Director. Simple ideas that spark emotion and forge connection.", og_img="img/og/home.jpg") + nav("", "") + f'''
+    hero_html = hero_html or DEFAULT_HERO
+    band_html = band_html or GRID
+    page = head(title, "", "Creative Director. Simple ideas that spark emotion and forge connection.", noindex=noindex, og_img="img/og/home.jpg", path=path) + nav("", "", outfile) + f'''
 <header class="hero" id="top">
-  <video src="video/glc-hero-1080.mp4" poster="img/glc/poster-hero-1080.webp" autoplay muted loop playsinline data-loop aria-hidden="true"></video>
-  <p class="playing"><i></i>Now playing: Belize, Grab Life</p>
+  {hero_html}
   <div class="hero-copy">
     <h1 class="display">Adam<br>LaRocca</h1>
     <div class="hero-side">
-      <p class="solo">Forging connections between people <span class="nw">and brands.</span></p>
+      <p class="solo">{tagline}</p>
     </div>
   </div>
 </header>
 <main>
 <section class="reel" id="work" aria-labelledby="work-h">
-  <div class="reel-head"><h2 id="work-h">Selected work</h2>{SORT_UI if SHOW_SORT else f"<span>{len(live)} projects</span>"}</div>
+  <div class="reel-head"><h2 id="work-h">Selected work</h2>{SORT_UI if SHOW_SORT else f"<span>{len(items)} projects</span>"}</div>
   <div class="reel-list">{"".join(out)}</div>
 </section>
 <section class="about" id="about">
@@ -122,11 +127,11 @@ def build_home():
     <div class="chips"><span>Cannes Lions</span><span>The One Show</span><span>Effies</span><span>Clios</span><span>Webbys</span><span>Graphis</span></div>
     <div class="chips chips-sub"><span>B2B ACE Awards</span><span>Adrian Awards</span><span>Magellan Awards</span><span>Flagler Awards</span></div>
   </div>
-  <figure class="logo-grid"><img src="img/logo-grid.webp" alt="Brands Adam has worked with, including Gatorade, Hertz, T-Mobile, McDonald's, Marriott, Toyota and Lincoln Financial" loading="lazy" width="1840" height="1300"></figure>
+  {band_html}
 </section>
 </main>
-''' + footer("")
-    open(os.path.join(SITE, "index.html"), "w").write(page)
+''' + footer("", all_work)
+    open(os.path.join(SITE, outfile), "w").write(page)
 
 # ---------------- case studies ----------------
 def fig(item, pre, eager=False):
@@ -178,6 +183,26 @@ def module(m, pre):
     if t == "videos":
         tiles = "".join(film_tile(i, pre, small=True) for i in m["items"])
         return f'<div class="vgrid cols-{m.get("cols",3)}">{tiles}</div>'
+    if t == "bannerrow":
+        return '<div class="bannerrow">' + "".join(f'<img src="{pre}{x}" alt="Banner ad" width="300" height="250" loading="lazy">' for x in m["items"]) + "</div>"
+    if t == "flipgrid":
+        def cell(it):
+            k, wide = it["kind"], (" fg-wide" if it.get("wide") else "")
+            if k == "flip":
+                f, b = it["front"], it["back"]
+                return (f'<div class="fg-cell fg-flip" tabindex="0" role="button" aria-label="{E(f["alt"])}. Flip to see {E(b["alt"])}"><div class="fg-inner">'
+                        f'<img class="fg-face" src="{pre}{f["src"]}" alt="{E(f["alt"])}" loading="lazy">'
+                        f'<img class="fg-face fg-back" src="{pre}{b["src"]}" alt="{E(b["alt"])}" loading="lazy"></div></div>')
+            if k == "video":
+                return f'<div class="fg-cell fg-media{wide}" style="aspect-ratio:{it.get("ar","16/9")}"><video src="{pre}{it["src"]}" poster="{pre}{it["poster"]}" autoplay muted loop playsinline data-loop aria-hidden="true"></video></div>'
+            if k == "image":
+                return f'<div class="fg-cell fg-media{wide}" style="aspect-ratio:{it.get("ar","auto")}"><img src="{pre}{it["src"]}" alt="{E(it.get("alt",""))}" loading="lazy" style="object-position:{it.get("pos","50% 50%")}"></div>'
+            if k == "banners":
+                return '<div class="fg-cell fg-banners">' + "".join(f'<img src="{pre}{x}" alt="Banner ad" width="300" height="250" loading="lazy">' for x in it["items"]) + "</div>"
+        js = ("<script>document.querySelectorAll('.fg-flip').forEach(function(c){"
+              "c.addEventListener('click',function(){c.classList.toggle('on')});"
+              "c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on')}})});</script>")
+        return '<div class="flipgrid">' + "".join(cell(x) for x in m["items"]) + "</div>" + js
     if t == "loops" and m.get("phone"):
         vids = "".join(f'<figure class="phone-top"><div class="screen"><video src="{pre}{v}" autoplay muted loop playsinline data-loop aria-hidden="true"></video></div></figure>' for v in m["items"])
         sp = f' data-space="{m["space"]}"' if m.get("space") else ""
@@ -238,6 +263,14 @@ def module(m, pre):
         ar = f' style="--ar:{m["ar"]}"' if m.get("ar") else ""
         if m.get("space"): ar += f' data-space="{m["space"]}"' 
         return f'<div class="media m-{m["layout"]}{anchor}"{ar}>' + "".join(fig(i, pre) for i in m["items"]) + "</div>"
+    if t == "adpage" and m.get("half"):
+        v = lambda f, w, h: f'<video src="{pre}{f}" width="{w}" height="{h}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
+        sk = lambda n, cls="": "".join(f'<i class="sk{cls}" style="width:{w}%"></i>' for w in n)
+        return f'''<div class="adpage" role="img" aria-label="{E(m.get("alt","Banner ads in a web page"))}"><div class="ap-bar"></div><div class="ap-body">
+  <div class="ap-nav"><i class="sk logo"></i><span>{sk([9,7,8,6])}</span></div>
+  <div class="ap-cols"><div class="ap-main"><i class="sk h"></i><i class="sk h" style="width:62%"></i><div class="ap-hero"></div>{sk([100,96,98,91,64])}<div class="ap-ad mr ap-inline">{v(m["inline"],300,250)}</div>{sk([100,94,97,88,99,72,95,60])}</div>
+  <aside class="ap-rail"><div class="ap-ad hp">{v(m["half"],300,600)}</div>{sk([90,100,80])}</aside></div>
+</div></div>'''
     if t == "adpage":
         v = lambda f, w, h: f'<video src="{pre}{f}" width="{w}" height="{h}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
         sk = lambda n, cls="": "".join(f'<i class="sk{cls}" style="width:{w}%"></i>' for w in n)
@@ -273,7 +306,7 @@ def module(m, pre):
   <div class="rail-controls"><span>{len(m["items"])} {noun}. Swipe or use the arrows.</span><div><button data-dir="-1" aria-label="Previous">&#8592;</button><button data-dir="1" aria-label="Next">&#8594;</button></div></div></div>'''
     raise ValueError(t)
 
-def build_case(p, nxt, hidden=False):
+def build_case(p, nxt, hidden=False, home_file="index.html", outdir="work", all_work=False):
     pre = "../"
     cs = json.load(open(os.path.join(ROOT, "content", "case", p["slug"] + ".json")))
     c = cards[p["slug"]]
@@ -289,14 +322,16 @@ def build_case(p, nxt, hidden=False):
     credits = "".join(f'<li class="{"me" if "Adam LaRocca" in cr else ""}"><b>{E(cr.split(":")[0])}</b>{E(cr.split(":",1)[1].strip())}</li>' for cr in p["credits"])
     award_chips = "".join(f"<span>{E(a)}</span>" for a in awards)
     nc = cards[nxt["slug"]]
-    nhref = f'{nxt["slug"]}.html' if has_case(nxt["slug"]) else "../index.html#work"
+    nhref = f'{nxt["slug"]}.html' if has_case(nxt["slug"]) else f"../{home_file}#work"
     hero = cs["hero"]
     pc = cs.get("productionCredit", "")
     prod_html = "".join((f'<p class="prod">{E(x)}</p>' if x else '<p class="prod sp" aria-hidden="true"></p>') for x in (pc if isinstance(pc, list) else ([pc] if pc else [])))
     hero_media = (f'<video src="{pre}{hero["video"]}" poster="{pre}{hero["poster"]}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
                   if hero.get("video") else f'<img src="{"" if hero["image"].startswith("http") else pre}{hero["image"]}" alt="" fetchpriority="high">')
-    page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, cs["lead"], noindex=hidden,
-                og_img=(f'img/og/{p["slug"]}.jpg' if os.path.exists(f'site/img/og/{p["slug"]}.jpg') else None), path=f'work/{p["slug"]}') + nav(pre, "work") + f'''
+    intro_html = (f'''<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{E(b)}</p>" for b in cs["body"])}</div></section>''' if cs.get("lead") else "")
+    desc = cs.get("lead") or next((m.get("body") for m in cs["modules"] if m.get("body")), p["client"])
+    page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, desc, noindex=hidden,
+                og_img=(f'img/og/{p["slug"]}.jpg' if os.path.exists(f'site/img/og/{p["slug"]}.jpg') else None), path=f'work/{p["slug"]}') + nav(pre, "work", home_file) + f'''
 <header class="cs-hero{(' tint-' + cs['hero']['tint']) if cs.get('hero',{}).get('tint') else ''}">
   {hero_media}
   <div class="cs-hero-copy">
@@ -306,7 +341,7 @@ def build_case(p, nxt, hidden=False):
   </div>
 </header>
 <main>
-<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{E(b)}</p>" for b in cs["body"])}</div></section>
+{intro_html}
 {mods}
 <section class="cs-credits">
   <div><h2 class="display">Credits</h2>{prod_html}<div class="cs-awards">{award_chips}</div></div>
@@ -314,12 +349,46 @@ def build_case(p, nxt, hidden=False):
 </section>
 <a class="next" href="{nhref}"><img src="{nc.get("imgUrl") or pre + "img/" + nc["img"] + ".webp"}" alt="" loading="lazy"><div><p class="kicker">Next project</p><h2 class="display">{E(nxt["title"])}</h2><p class="kicker">{E(nxt["client"])}</p></div></a>
 </main>
-''' + footer(pre)
-    open(os.path.join(SITE, "work", p["slug"] + ".html"), "w").write(page)
+''' + footer(pre, all_work)
+    os.makedirs(os.path.join(SITE, outdir), exist_ok=True)
+    open(os.path.join(SITE, outdir, p["slug"] + ".html"), "w").write(page)
+
+def preview_groups(hidden):
+    """Hidden pages grouped per content/preview.json; anything unlisted lands under Other."""
+    gp = os.path.join(ROOT, "content", "preview.json")
+    groups = json.load(open(gp)) if os.path.exists(gp) else []
+    by = {p["slug"]: p for p in hidden}
+    link = lambda p: f'<a href="work/{p["slug"]}.html">{E(p["client"])}: {E(p["title"])}</a>'
+    used, out = set(), []
+    for g in groups:
+        items = [by[s] for s in g["items"] if s in by]
+        used.update(p["slug"] for p in items)
+        if items: out.append(f'<h2>{E(g["title"])}</h2><ol>' + "".join(f"<li>{link(p)}</li>" for p in items) + "</ol>")
+    rest = [p for p in hidden if p["slug"] not in used]
+    if rest: out.append('<h2>Other</h2><ol>' + "".join(f"<li>{link(p)}</li>" for p in rest) + "</ol>")
+    return "".join(out)
+
+def build_industry():
+    """Industry-specific homepages from content/industry.json (unlisted, noindex)."""
+    fp = os.path.join(ROOT, "content", "industry.json")
+    if not os.path.exists(fp): return
+    bys = {p["slug"]: p for p in projects}
+    for v in json.load(open(fp)):
+        items = [bys[s] for s in v["items"]]
+        hero = f'<img src="{v["hero"]["image"]}" alt="" fetchpriority="high">'
+        if v["hero"].get("playing"): hero += f'<p class="playing"><i></i>{E(v["hero"]["playing"])}</p>'
+        wd = v["slug"] + "-work"
+        for k, p in enumerate(items):
+            build_case(p, items[(k + 1) % len(items)], hidden=True, home_file=v["slug"] + ".html", outdir=wd, all_work=True)
+        cols = "".join(f'<div><h3>{E(g["title"])}</h3><ul>' + "".join(f"<li>{E(b)}</li>" for b in g["brands"]) + "</ul></div>" for g in v["band"]["groups"])
+        band = f'<div class="brand-band"><h2 class="display">{E(v["band"]["title"])}</h2><div class="bb-cols">{cols}</div></div>'
+        build_home(items, v.get("tagline") or 'Forging connections between people <span class="nw">and brands.</span>', wd, True, v["slug"] + ".html", hero, band, noindex=True, title=v["title"], path=v["slug"])
+        print("industry:", v["slug"], len(items))
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(SITE, "work"), exist_ok=True)
     build_home()
+    build_industry()
     for i, p in enumerate(live):
         if has_case(p["slug"]):
             build_case(p, live[(i + 1) % len(live)])
@@ -331,6 +400,6 @@ if __name__ == "__main__":
             build_case(p, live[0], hidden=True)
     with open(os.path.join(SITE, "preview.html"), "w") as f:
         f.write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Hidden previews</title>'
-                '<style>body{font:16px system-ui;background:#0D1B2A;color:#F3F5F8;padding:40px}a{color:#FFC83D;display:block;margin:8px 0}</style>'
-                '<h1>Hidden case studies</h1>' + "".join(f'<a href="work/{p["slug"]}.html">{E(p["client"])}: {E(p["title"])}</a>' for p in hidden))
+                '<style>body{font:16px system-ui;background:#0D1B2A;color:#F3F5F8;padding:40px}a{color:#FFC83D}h2{font-size:18px;margin:32px 0 8px;color:#F3F5F8}ol{margin:0;padding-left:24px}li{margin:8px 0;color:#9AA8B8}</style>'
+                '<h1>Hidden case studies</h1>' + preview_groups(hidden))
     print("home:", len(live), "projects;", len(hidden), "hidden previews")

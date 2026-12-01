@@ -10,161 +10,132 @@
   "productionCredit": [],
   "modules": [
     {
-      "type": "images",
-      "layout": "trio",
+      "type": "flipgrid",
       "items": [
         {
-          "src": "img/palm/shopping2.webp",
-          "alt": ""
+          "kind": "video",
+          "src": "video/palm-collection-loop.mp4",
+          "poster": "img/palm/poster-collection.webp",
+          "ar": "16/9"
         },
         {
-          "src": "img/palm/bocaraton.webp",
-          "alt": ""
+          "kind": "video",
+          "src": "video/palm-bts-loop.mp4",
+          "poster": "img/palm/poster-bts.webp",
+          "ar": "16/9"
         },
         {
-          "src": "img/palm/jupiter-junobeach.webp",
-          "alt": ""
-        }
-      ]
-    },
-    {
-      "type": "videos",
-      "cols": 2,
-      "items": [
-        {
-          "src": "https://www.youtube.com/embed/98f1Swq_aL0?rel=0"
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/shopping2.webp",
+            "alt": "Print: Shopping"
+          },
+          "back": {
+            "src": "img/palm/palmbeach.webp",
+            "alt": "Print: Palm Beach"
+          }
         },
         {
-          "src": "https://www.youtube.com/embed/7Pa3CfsmMeE?rel=0"
-        }
-      ]
-    },
-    {
-      "type": "section",
-      "title": "Out of Home",
-      "body": ""
-    },
-    {
-      "type": "images",
-      "layout": "pair",
-      "items": [
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/dtpb-0285-btsx-pillar1-travel-culinary.webp",
+            "alt": "Print: Business Travel, Culinary"
+          },
+          "back": {
+            "src": "img/palm/westpalmbeach.webp",
+            "alt": "Print: West Palm Beach"
+          }
+        },
         {
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/sports2.webp",
+            "alt": "Print: Sports"
+          },
+          "back": {
+            "src": "img/palm/boyntonbeach.webp",
+            "alt": "Print: Boynton Beach"
+          }
+        },
+        {
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/bocaraton.webp",
+            "alt": "Print: Boca Raton"
+          },
+          "back": {
+            "src": "img/palm/dtpb-0285-btsx-pillar2-multicultural-accessibility.webp",
+            "alt": "Print: Business Travel, Multicultural"
+          }
+        },
+        {
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/fashion2.webp",
+            "alt": "Print: Fashion"
+          },
+          "back": {
+            "src": "img/palm/wellington.webp",
+            "alt": "Print: Wellington"
+          }
+        },
+        {
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/dtpb-0285-btsx-pillar5-sustainability-agribusiness.webp",
+            "alt": "Print: Business Travel, Sustainability"
+          },
+          "back": {
+            "src": "img/palm/delreybeach.webp",
+            "alt": "Print: Delray Beach"
+          }
+        },
+        {
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/jupiter-junobeach.webp",
+            "alt": "Print: Jupiter and Juno Beach"
+          },
+          "back": {
+            "src": "img/palm/palmbeachgardens.webp",
+            "alt": "Print: Palm Beach Gardens"
+          }
+        },
+        {
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/spa2.webp",
+            "alt": "Print: Spa"
+          },
+          "back": {
+            "src": "img/palm/rivierabeach-singerisland.webp",
+            "alt": "Print: Riviera Beach and Singer Island"
+          }
+        },
+        {
+          "kind": "flip",
+          "front": {
+            "src": "img/palm/lakeworthbeach.webp",
+            "alt": "Print: Lake Worth Beach"
+          },
+          "back": {
+            "src": "img/palm/theglades-1.webp",
+            "alt": "Print: The Glades"
+          }
+        },
+        {
+          "kind": "image",
           "src": "img/palm/ooh-spectacular.webp",
-          "alt": ""
+          "alt": "Billboard: The Palm Beaches Collection",
+          "ar": "1200/689"
         },
         {
+          "kind": "image",
           "src": "img/palm/ooh-wellington.webp",
-          "alt": ""
+          "alt": "Billboard: Wellington",
+          "ar": "1200/689"
         }
       ]
-    },
-    {
-      "type": "section",
-      "title": "Print: Brand Pillars",
-      "body": ""
-    },
-    {
-      "type": "rail",
-      "center": true,
-      "start": 1,
-      "size": 460,
-      "noun": "print ads",
-      "items": [
-        {
-          "src": "img/palm/beachcouple2.webp"
-        },
-        {
-          "src": "img/palm/family2.webp"
-        },
-        {
-          "src": "img/palm/sports2.webp"
-        },
-        {
-          "src": "img/palm/fashion2.webp"
-        },
-        {
-          "src": "img/palm/spa2.webp"
-        },
-        {
-          "src": "img/palm/culinarylgbtq.webp"
-        }
-      ],
-      "aspect": "3/4"
-    },
-    {
-      "type": "section",
-      "title": "Print: Cities",
-      "body": ""
-    },
-    {
-      "type": "rail",
-      "center": true,
-      "start": 1,
-      "size": 460,
-      "noun": "print ads",
-      "items": [
-        {
-          "src": "img/palm/palmbeach.webp"
-        },
-        {
-          "src": "img/palm/westpalmbeach.webp"
-        },
-        {
-          "src": "img/palm/boyntonbeach.webp"
-        },
-        {
-          "src": "img/palm/wellington.webp"
-        },
-        {
-          "src": "img/palm/delreybeach.webp"
-        },
-        {
-          "src": "img/palm/palmbeachgardens.webp"
-        },
-        {
-          "src": "img/palm/rivierabeach-singerisland.webp"
-        },
-        {
-          "src": "img/palm/lakeworthbeach.webp"
-        },
-        {
-          "src": "img/palm/theglades-1.webp"
-        }
-      ],
-      "aspect": "3/4"
-    },
-    {
-      "type": "section",
-      "title": "Print: Business Travel",
-      "body": ""
-    },
-    {
-      "type": "rail",
-      "center": true,
-      "start": 1,
-      "size": 460,
-      "noun": "print ads",
-      "items": [
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar1-conventions-culinary.webp"
-        },
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar1-travel-culinary.webp"
-        },
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar2-multicultural-accessibility.webp"
-        },
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar3-sciences-wellness.webp"
-        },
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar4-finance-artsculture.webp"
-        },
-        {
-          "src": "img/palm/dtpb-0285-btsx-pillar5-sustainability-agribusiness.webp"
-        }
-      ],
-      "aspect": "3/4"
     },
     {
       "type": "section",
@@ -191,17 +162,10 @@
       "contain": true
     },
     {
-      "type": "images",
-      "layout": "pair",
+      "type": "bannerrow",
       "items": [
-        {
-          "src": "img/palm/ogbanner6-300x250.webp",
-          "alt": ""
-        },
-        {
-          "src": "img/palm/theglades.webp",
-          "alt": ""
-        }
+        "img/palm/ogbanner6-300x250.webp",
+        "img/palm/theglades.webp"
       ]
     },
     {
