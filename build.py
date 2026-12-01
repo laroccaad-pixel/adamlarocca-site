@@ -183,6 +183,24 @@ def module(m, pre):
     if t == "videos":
         tiles = "".join(film_tile(i, pre, small=True) for i in m["items"])
         return f'<div class="vgrid cols-{m.get("cols",3)}">{tiles}</div>'
+    if t == "flipgrid":
+        def cell(it):
+            k, wide = it["kind"], (" fg-wide" if it.get("wide") else "")
+            if k == "flip":
+                f, b = it["front"], it["back"]
+                return (f'<div class="fg-cell fg-flip" tabindex="0" role="button" aria-label="{E(f["alt"])}. Flip to see {E(b["alt"])}"><div class="fg-inner">'
+                        f'<img class="fg-face" src="{pre}{f["src"]}" alt="{E(f["alt"])}" loading="lazy">'
+                        f'<img class="fg-face fg-back" src="{pre}{b["src"]}" alt="{E(b["alt"])}" loading="lazy"></div></div>')
+            if k == "video":
+                return f'<div class="fg-cell{wide}"><video src="{pre}{it["src"]}" poster="{pre}{it["poster"]}" autoplay muted loop playsinline data-loop aria-hidden="true"></video></div>'
+            if k == "image":
+                return f'<div class="fg-cell{wide}"><img src="{pre}{it["src"]}" alt="{E(it.get("alt",""))}" loading="lazy" style="object-position:{it.get("pos","50% 50%")}"></div>'
+            if k == "banners":
+                return '<div class="fg-cell fg-banners">' + "".join(f'<img src="{pre}{x}" alt="Banner ad" width="300" height="250" loading="lazy">' for x in it["items"]) + "</div>"
+        js = ("<script>document.querySelectorAll('.fg-flip').forEach(function(c){"
+              "c.addEventListener('click',function(){c.classList.toggle('on')});"
+              "c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on')}})});</script>")
+        return '<div class="flipgrid">' + "".join(cell(x) for x in m["items"]) + "</div>" + js
     if t == "loops" and m.get("phone"):
         vids = "".join(f'<figure class="phone-top"><div class="screen"><video src="{pre}{v}" autoplay muted loop playsinline data-loop aria-hidden="true"></video></div></figure>' for v in m["items"])
         sp = f' data-space="{m["space"]}"' if m.get("space") else ""
