@@ -18,7 +18,8 @@
           "src": "img/reef/tweet-cutout.webp",
           "alt": "Reef With A Beef tweet"
         }
-      ]
+      ],
+      "pull": "half"
     },
     {
       "type": "images",
@@ -43,7 +44,9 @@
         "img/reef/screen-seabirds.webp",
         "img/reef/screen-plastic.webp",
         "img/reef/screen-deadfish.webp"
-      ]
+      ],
+      "full": true,
+      "space": 2
     },
     {
       "type": "rail",

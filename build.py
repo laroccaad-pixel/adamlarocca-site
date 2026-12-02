@@ -208,7 +208,7 @@ def module(m, pre):
         sty = f' style="max-width:{m["maxw"]};margin-inline:auto"' if m.get("maxw") else ""
         return f'<div class="flipgrid"{sty}>' + "".join(cell(x) for x in m["items"]) + "</div>" + (js if any(x["kind"] == "flip" for x in m["items"]) else "")
     if t == "loops" and m.get("phone"):
-        vids = "".join(f'<figure class="phone-top"><div class="screen">' + (f'<img src="{pre}{v}" alt="" loading="lazy">' if v.endswith((".webp",".jpg",".png")) else f'<video src="{pre}{v}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>') + '</div></figure>' for v in m["items"])
+        vids = "".join(f'<figure class="phone-top{" phone-full" if m.get("full") else ""}"><div class="screen">' + (f'<img src="{pre}{v}" alt="" loading="lazy">' if v.endswith((".webp",".jpg",".png")) else f'<video src="{pre}{v}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>') + '</div></figure>' for v in m["items"])
         sp = f' data-space="{m["space"]}"' if m.get("space") else ""
         return f'<div class="phone-tops" style="--n:{m.get("cols", len(m["items"]))}"{sp}>{vids}</div>'
     if t == "loops":
@@ -266,6 +266,7 @@ def module(m, pre):
         if m.get("tall"): anchor += " tall"
         ar = f' style="--ar:{m["ar"]}"' if m.get("ar") else ""
         if m.get("space"): ar += f' data-space="{m["space"]}"' 
+        if m.get("pull"): ar += f' data-pull="{m["pull"]}"' 
         return f'<div class="media m-{m["layout"]}{anchor}"{ar}>' + "".join(fig(i, pre) for i in m["items"]) + "</div>"
     if t == "adpage" and m.get("half"):
         v = lambda f, w, h: f'<video src="{pre}{f}" width="{w}" height="{h}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
