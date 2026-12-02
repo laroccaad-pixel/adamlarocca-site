@@ -18,24 +18,6 @@
       ]
     },
     {
-      "type": "flipgrid",
-      "items": [
-        {
-          "kind": "video",
-          "src": "video/palm-collection-loop.mp4",
-          "poster": "img/palm/poster-collection.webp",
-          "ar": "16/9"
-        },
-        {
-          "kind": "video",
-          "src": "video/palm-bts-loop.mp4",
-          "poster": "img/palm/poster-bts.webp",
-          "ar": "16/9"
-        }
-      ],
-      "maxw": "calc(920px + var(--gap))"
-    },
-    {
       "type": "rail",
       "items": [
         {
@@ -112,6 +94,18 @@
     {
       "type": "flipgrid",
       "items": [
+        {
+          "kind": "video",
+          "src": "video/palm-collection-loop.mp4",
+          "poster": "img/palm/poster-collection.webp",
+          "ar": "16/9"
+        },
+        {
+          "kind": "video",
+          "src": "video/palm-bts-loop.mp4",
+          "poster": "img/palm/poster-bts.webp",
+          "ar": "16/9"
+        },
         {
           "kind": "image",
           "src": "img/palm/ooh-spectacular.webp",
