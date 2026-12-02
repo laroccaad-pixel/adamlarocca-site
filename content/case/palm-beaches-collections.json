@@ -1,6 +1,7 @@
 {
   "hero": {
-    "image": "img/palm/ooh-spectacular.webp"
+    "video": "video/palm-collection-loop.mp4",
+    "poster": "img/palm/poster-collection.webp"
   },
   "lead": "The Palm Beaches is one of the most diverse destinations in the country, spanning 39 cities and offering everything from family travel to wellness, nature, and luxury.",
   "body": [
