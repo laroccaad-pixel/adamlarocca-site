@@ -315,7 +315,7 @@ def build_case(p, nxt, hidden=False, home_file="index.html", outdir="work", all_
     cs = json.load(open(os.path.join(ROOT, "content", "case", p["slug"] + ".json")))
     c = cards[p["slug"]]
     awards = p.get("awards") or []
-    meta = [("Role", p["role"]), ("Agency", p["agency"]), ("Recognition", "\n".join(awards) if awards else p["category"])]
+    meta = [("Role", p["role"]), ("Agency", p["agency"]), ("Recognition", cs.get("recognition") or ("\n".join(awards) if awards else p["category"]))]
     meta_label = "Recognition" if awards else "Category"
     meta[2] = (meta_label, meta[2][1])
     groups = [[]]
