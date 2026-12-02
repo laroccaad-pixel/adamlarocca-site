@@ -46,19 +46,19 @@
       "noun": "images",
       "items": [
         {
+          "src": "img/lhw/rotunda3.webp"
+        },
+        {
           "src": "img/lhw/rotunda1.webp"
         },
         {
-          "src": "img/lhw/rotunda3.webp"
+          "src": "img/lhw/rotunda2.webp"
         },
         {
           "src": "img/lhw/rotunda4.webp"
         },
         {
           "src": "img/lhw/rotunda5.webp"
-        },
-        {
-          "src": "img/lhw/rotunda2.webp"
         }
       ]
     },
@@ -78,9 +78,6 @@
           "src": "img/lhw/lhwarea2.webp"
         },
         {
-          "src": "img/lhw/lhwarea1a.webp"
-        },
-        {
           "src": "img/lhw/lhwarea1.webp"
         },
         {
@@ -94,9 +91,6 @@
         },
         {
           "src": "img/lhw/lhwarea6.webp"
-        },
-        {
-          "src": "img/lhw/lhwarea7.webp"
         },
         {
           "src": "img/lhw/booths1.webp"
