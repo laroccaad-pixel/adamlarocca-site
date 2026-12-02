@@ -5,7 +5,7 @@
   "lead": "The Palm Beaches is one of the most diverse destinations in the country, spanning 39 cities and offering everything from family travel to wellness, nature, and luxury.",
   "body": [
     "We turned that diversity into the idea itself, inviting travelers to curate their own “collection” and build a vacation tailored to them.",
-    "To break through a category full of predictable beach imagery, we introduced a distinctive tablescape system. Elevated, tactile, and modular, it allowed experiences, activities, and moments to be artfully arranged and recombined, signaling both variety and refinement at a glance. Built around key brand pillars, the campaign flexed seamlessly across audiences and individual cities, while maintaining a consistent visual language across all media."
+    "To break through a category full of predictable beach imagery, we introduced a distinctive tablescape system. Elevated, tactile, and modular, it allowed experiences, activities, and moments to be artfully arranged and recombined, signaling both variety and refinement at a glance. Built around key brand pillars, the campaign flexed seamlessly across audiences and individual cities, while maintaining a consistent visual language across all media. The campaign earned an Adrian Award."
   ],
   "productionCredit": [],
   "modules": [
@@ -23,106 +23,100 @@
           "src": "video/palm-bts-loop.mp4",
           "poster": "img/palm/poster-bts.webp",
           "ar": "16/9"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Print",
+      "body": ""
+    },
+    {
+      "type": "rail",
+      "items": [
+        {
+          "src": "img/palm/shopping2.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/shopping2.webp",
-            "alt": "Print: Shopping"
-          },
-          "back": {
-            "src": "img/palm/palmbeach.webp",
-            "alt": "Print: Palm Beach"
-          }
+          "src": "img/palm/bocaraton.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/dtpb-0285-btsx-pillar1-travel-culinary.webp",
-            "alt": "Print: Business Travel, Culinary"
-          },
-          "back": {
-            "src": "img/palm/westpalmbeach.webp",
-            "alt": "Print: West Palm Beach"
-          }
+          "src": "img/palm/jupiter-junobeach.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/sports2.webp",
-            "alt": "Print: Sports"
-          },
-          "back": {
-            "src": "img/palm/boyntonbeach.webp",
-            "alt": "Print: Boynton Beach"
-          }
+          "src": "img/palm/sports2.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/bocaraton.webp",
-            "alt": "Print: Boca Raton"
-          },
-          "back": {
-            "src": "img/palm/dtpb-0285-btsx-pillar2-multicultural-accessibility.webp",
-            "alt": "Print: Business Travel, Multicultural"
-          }
+          "src": "img/palm/fashion2.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/fashion2.webp",
-            "alt": "Print: Fashion"
-          },
-          "back": {
-            "src": "img/palm/wellington.webp",
-            "alt": "Print: Wellington"
-          }
+          "src": "img/palm/spa2.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/dtpb-0285-btsx-pillar5-sustainability-agribusiness.webp",
-            "alt": "Print: Business Travel, Sustainability"
-          },
-          "back": {
-            "src": "img/palm/delreybeach.webp",
-            "alt": "Print: Delray Beach"
-          }
+          "src": "img/palm/palmbeach.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/jupiter-junobeach.webp",
-            "alt": "Print: Jupiter and Juno Beach"
-          },
-          "back": {
-            "src": "img/palm/palmbeachgardens.webp",
-            "alt": "Print: Palm Beach Gardens"
-          }
+          "src": "img/palm/westpalmbeach.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/spa2.webp",
-            "alt": "Print: Spa"
-          },
-          "back": {
-            "src": "img/palm/rivierabeach-singerisland.webp",
-            "alt": "Print: Riviera Beach and Singer Island"
-          }
+          "src": "img/palm/boyntonbeach.webp",
+          "alt": ""
         },
         {
-          "kind": "flip",
-          "front": {
-            "src": "img/palm/lakeworthbeach.webp",
-            "alt": "Print: Lake Worth Beach"
-          },
-          "back": {
-            "src": "img/palm/theglades-1.webp",
-            "alt": "Print: The Glades"
-          }
+          "src": "img/palm/wellington.webp",
+          "alt": ""
         },
+        {
+          "src": "img/palm/delreybeach.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/palmbeachgardens.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/rivierabeach-singerisland.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/lakeworthbeach.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/theglades-1.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/dtpb-0285-btsx-pillar1-travel-culinary.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/dtpb-0285-btsx-pillar2-multicultural-accessibility.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/dtpb-0285-btsx-pillar5-sustainability-agribusiness.webp",
+          "alt": ""
+        }
+      ],
+      "noun": "print ads"
+    },
+    {
+      "type": "section",
+      "title": "Out of Home",
+      "body": ""
+    },
+    {
+      "type": "flipgrid",
+      "items": [
         {
           "kind": "image",
           "src": "img/palm/ooh-spectacular.webp",
