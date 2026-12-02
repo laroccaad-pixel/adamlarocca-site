@@ -205,7 +205,8 @@ def module(m, pre):
         js = ("<script>document.querySelectorAll('.fg-flip').forEach(function(c){"
               "c.addEventListener('click',function(){c.classList.toggle('on')});"
               "c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('on')}})});</script>")
-        return '<div class="flipgrid">' + "".join(cell(x) for x in m["items"]) + "</div>" + js
+        sty = f' style="max-width:{m["maxw"]};margin-inline:auto"' if m.get("maxw") else ""
+        return f'<div class="flipgrid"{sty}>' + "".join(cell(x) for x in m["items"]) + "</div>" + (js if any(x["kind"] == "flip" for x in m["items"]) else "")
     if t == "loops" and m.get("phone"):
         vids = "".join(f'<figure class="phone-top"><div class="screen"><video src="{pre}{v}" autoplay muted loop playsinline data-loop aria-hidden="true"></video></div></figure>' for v in m["items"])
         sp = f' data-space="{m["space"]}"' if m.get("space") else ""

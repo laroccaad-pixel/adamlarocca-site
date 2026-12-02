@@ -32,7 +32,8 @@
           "poster": "img/palm/poster-bts.webp",
           "ar": "16/9"
         }
-      ]
+      ],
+      "maxw": "calc(920px + var(--gap))"
     },
     {
       "type": "rail",
