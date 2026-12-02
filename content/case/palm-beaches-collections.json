@@ -10,6 +10,12 @@
   "productionCredit": [],
   "modules": [
     {
+      "type": "centerimg",
+      "src": "img/palm/bocaraton.webp",
+      "width": 613,
+      "alt": "Print: Boca Raton"
+    },
+    {
       "type": "flipgrid",
       "items": [
         {
@@ -27,19 +33,10 @@
       ]
     },
     {
-      "type": "section",
-      "title": "Print",
-      "body": ""
-    },
-    {
       "type": "rail",
       "items": [
         {
           "src": "img/palm/shopping2.webp",
-          "alt": ""
-        },
-        {
-          "src": "img/palm/bocaraton.webp",
           "alt": ""
         },
         {
@@ -110,13 +107,8 @@
       "noun": "print ads",
       "center": true,
       "start": 1,
-      "size": 460,
+      "size": 613,
       "aspect": "1517/2000"
-    },
-    {
-      "type": "section",
-      "title": "Out of Home",
-      "body": ""
     },
     {
       "type": "flipgrid",
