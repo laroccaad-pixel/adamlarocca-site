@@ -44,5 +44,72 @@
       ]
     },
     "tagline": "Making health and money <span class=\"nw\">feel human.</span>"
+  },
+  {
+    "slug": "tourismtravel",
+    "title": "Adam LaRocca, Creative Director: Tourism & Travel",
+    "items": [
+      "palm-beaches-collections",
+      "barbados-t20",
+      "belize-no-barriers-reef",
+      "rhode-island-all-that",
+      "daytona-beach-on",
+      "belize-grab-life",
+      "lhw-iltm-cannes",
+      "belize-reef-with-a-beef",
+      "hertz-extra-miler",
+      "thrifty-just-right"
+    ],
+    "hero": {
+      "video": "video/hero-ri.mp4",
+      "poster": "img/rhode-island.webp",
+      "playing": "Now playing: Rhode Island, All That"
+    },
+    "tagline": "Uncover the feeling that makes them <span class=\"nw\">want to go.</span>",
+    "foot": "Let’s make people<br>want to see you.",
+    "band": {
+      "title": "Tourism, Hospitality & Travel Brand Experience",
+      "groups": [
+        {
+          "title": "Tourism",
+          "brands": [
+            "Belize",
+            "Barbados",
+            "Bermuda",
+            "Las Vegas",
+            "The Palm Beaches",
+            "Rhode Island",
+            "Arizona",
+            "Daytona Beach",
+            "Visit Central Florida",
+            "Visit Tampa Bay",
+            "St. Lucia",
+            "Bryce Canyon",
+            "South Padre Island",
+            "NC’s Crystal Coast"
+          ]
+        },
+        {
+          "title": "Hospitality",
+          "brands": [
+            "Leading Hotels of the World",
+            "Marriott",
+            "Ritz-Carlton Grand Cayman",
+            "Renaissance Aruba",
+            "Renaissance Curacao",
+            "VidantaWorld",
+            "Aurora Anguilla Resort"
+          ]
+        },
+        {
+          "title": "Travel",
+          "brands": [
+            "Hertz",
+            "Dollar",
+            "Thrifty"
+          ]
+        }
+      ]
+    }
   }
 ]

@@ -55,9 +55,11 @@ def nav(pre, current="", home_file="index.html"):
   <p>Creative Director. Tallahassee, FL.</p>
 </div>'''
 
+FOOT_LINE = "Let's make people<br>feel something."
+
 def footer(pre, all_work=False):
     return f'''<footer class="foot" id="contact">
-  <h2 class="display">Let's make people<br>feel something.</h2>
+  <h2 class="display">{FOOT_LINE}</h2>
   <div class="foot-row">
     <a href="mailto:larocca.ad@gmail.com">larocca.ad@gmail.com</a><a href="https://www.linkedin.com/in/alarocca/" target="_blank" rel="noopener">LinkedIn</a><a href="{pre}LaRocca_Resume.pdf" target="_blank" rel="noopener">Resumé (PDF)</a>{f'<a href="{pre}index.html">All Work</a>' if all_work else ''}
   </div>
@@ -381,15 +383,20 @@ def build_industry():
     bys = {p["slug"]: p for p in projects}
     for v in json.load(open(fp)):
         items = [bys[s] for s in v["items"]]
-        hero = f'<img src="{v["hero"]["image"]}" alt="" fetchpriority="high">'
+        global FOOT_LINE
+        FOOT_LINE = v.get("foot") or "Let's make people<br>feel something."
+        hv = v["hero"]
+        hero = (f'<video src="{hv["video"]}" poster="{hv.get("poster","")}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>' if hv.get("video")
+                else f'<img src="{hv["image"]}" alt="" fetchpriority="high">')
         if v["hero"].get("playing"): hero += f'<p class="playing"><i></i>{E(v["hero"]["playing"])}</p>'
         wd = v["slug"] + "-work"
         for k, p in enumerate(items):
             build_case(p, items[(k + 1) % len(items)], hidden=True, home_file=v["slug"] + ".html", outdir=wd, all_work=True)
         cols = "".join(f'<div><h3>{E(g["title"])}</h3><ul>' + "".join(f"<li>{E(b)}</li>" for b in g["brands"]) + "</ul></div>" for g in v["band"]["groups"])
-        band = f'<div class="brand-band"><h2 class="display">{E(v["band"]["title"])}</h2><div class="bb-cols">{cols}</div></div>'
+        band = f'<div class="brand-band"><h2 class="display">{E(v["band"]["title"])}</h2><div class="bb-cols n{len(v["band"]["groups"])}">{cols}</div></div>'
         build_home(items, v.get("tagline") or 'Forging connections between people <span class="nw">and brands.</span>', wd, True, v["slug"] + ".html", hero, band, noindex=True, title=v["title"], path=v["slug"])
         print("industry:", v["slug"], len(items))
+    FOOT_LINE = "Let's make people<br>feel something."
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(SITE, "work"), exist_ok=True)

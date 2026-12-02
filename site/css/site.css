@@ -424,3 +424,6 @@ main > .cs-section:first-child{padding-top:clamp(72px,14vh,160px)}
 .phone-tops:has(.phone-full){grid-template-columns:repeat(var(--n),minmax(0,340px));justify-content:center}
 .media[data-pull="half"]{margin-top:calc(-1 * clamp(24px,4.3vh,44px))}
 @media (max-width:700px){.phone-tops:has(.phone-full){grid-template-columns:minmax(0,270px)}}
+.bb-cols.n3{grid-template-columns:2fr 1.2fr .8fr}
+@media (max-width:900px){.bb-cols.n3{grid-template-columns:1fr}}
+.bb-cols.n3>div:not(:first-child) ul{columns:1}
