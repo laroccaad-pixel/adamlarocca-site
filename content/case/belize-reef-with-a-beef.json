@@ -1,11 +1,12 @@
 {
   "hero": {
-    "image": "img/reef/btb-socialposts-trash1.webp"
+    "video": "video/reef-hero.mp4",
+    "poster": "img/reef/poster-hero.webp"
   },
   "lead": "Everyone talks about ocean pollution except the ones most affected.",
   "body": [
     "Sea life has no voice. So we gave it one. On World Oceans Day, we turned Belize’s most iconic resident, the Belize Barrier Reef, the largest living reef on Earth into “The Reef with a Beef,” an outspoken advocate for the oceans.",
-    "Taking to Twitter and Instagram, the Reef called out polluters directly while rallying environmental allies. Its unapologetic tone reflected the urgency of the issue: change behavior now, or lose what can’t be replaced. The campaign drove over 31,000 engagements, gave consumers clear guidance on protecting our seas, and delivered a 3.1% lift in brand recognition for Belize."
+    "Taking to Twitter and Instagram, the Reef called out polluters directly while rallying environmental allies. Its unapologetic tone reflected the urgency of the issue: change behavior now, or lose what can’t be replaced. The campaign drove over 31,000 engagements and gave consumers clear guidance on protecting our seas."
   ],
   "productionCredit": [],
   "modules": [
@@ -14,7 +15,17 @@
       "layout": "natural",
       "items": [
         {
-          "src": "img/reef/reefwithabeef-twitteralmod3.webp",
+          "src": "img/reef/tweet-cutout.webp",
+          "alt": "Reef With A Beef tweet"
+        }
+      ]
+    },
+    {
+      "type": "images",
+      "layout": "natural",
+      "items": [
+        {
+          "src": "img/reef/picstrip.webp",
           "alt": ""
         }
       ]
@@ -25,25 +36,14 @@
       "src": "https://www.youtube.com/embed/ghL8g7KO4j8?rel=0"
     },
     {
-      "type": "images",
-      "layout": "natural",
+      "type": "loops",
+      "phone": true,
+      "cols": 3,
       "items": [
-        {
-          "src": "img/reef/reef-with-a-beef-picstrip.webp",
-          "alt": ""
-        }
+        "img/reef/screen-seabirds.webp",
+        "img/reef/screen-plastic.webp",
+        "img/reef/screen-deadfish.webp"
       ]
-    },
-    {
-      "type": "images",
-      "layout": "natural",
-      "items": [
-        {
-          "src": "img/reef/reefwithabeef-deadfishpost-phone3up.webp",
-          "alt": ""
-        }
-      ],
-      "pad": true
     },
     {
       "type": "rail",
@@ -56,18 +56,28 @@
           "src": "img/reef/btb-socialposts-sunscreen1.webp"
         },
         {
+          "src": "img/reef/btb-socialposts-trash2.webp"
+        },
+        {
           "src": "img/reef/btb-socialposts-sunscreen2.webp"
         },
         {
           "src": "img/reef/btb-socialposts-trash1.webp"
         },
         {
-          "src": "img/reef/btb-socialposts-trash2.webp"
-        },
-        {
           "src": "img/reef/btb-socialposts-video.webp"
         }
       ]
+    }
+  ],
+  "highlights": [
+    {
+      "big": "31k+",
+      "small": "engagements"
+    },
+    {
+      "big": "3.1% lift",
+      "small": "in brand recognition"
     }
   ]
 }

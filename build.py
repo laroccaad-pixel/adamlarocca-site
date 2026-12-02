@@ -208,7 +208,7 @@ def module(m, pre):
         sty = f' style="max-width:{m["maxw"]};margin-inline:auto"' if m.get("maxw") else ""
         return f'<div class="flipgrid"{sty}>' + "".join(cell(x) for x in m["items"]) + "</div>" + (js if any(x["kind"] == "flip" for x in m["items"]) else "")
     if t == "loops" and m.get("phone"):
-        vids = "".join(f'<figure class="phone-top"><div class="screen"><video src="{pre}{v}" autoplay muted loop playsinline data-loop aria-hidden="true"></video></div></figure>' for v in m["items"])
+        vids = "".join(f'<figure class="phone-top"><div class="screen">' + (f'<img src="{pre}{v}" alt="" loading="lazy">' if v.endswith((".webp",".jpg",".png")) else f'<video src="{pre}{v}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>') + '</div></figure>' for v in m["items"])
         sp = f' data-space="{m["space"]}"' if m.get("space") else ""
         return f'<div class="phone-tops" style="--n:{m.get("cols", len(m["items"]))}"{sp}>{vids}</div>'
     if t == "loops":
