@@ -332,7 +332,7 @@ def build_case(p, nxt, hidden=False, home_file="index.html", outdir="work", all_
     prod_html = "".join((f'<p class="prod">{E(x)}</p>' if x else '<p class="prod sp" aria-hidden="true"></p>') for x in (pc if isinstance(pc, list) else ([pc] if pc else [])))
     hero_media = (f'<video src="{pre}{hero["video"]}" poster="{pre}{hero["poster"]}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
                   if hero.get("video") else f'<img src="{"" if hero["image"].startswith("http") else pre}{hero["image"]}" alt="" fetchpriority="high">')
-    hl_html = ('<div class="hl">' + "".join(f'<div><b>{E(h["big"])}</b><span>{"<br>".join(E(x) for x in h["small"].split(chr(10)))}</span></div>' for h in cs["highlights"]) + '</div>') if cs.get("highlights") else ""
+    hl_html = ('<div class="hl">' + "".join(f'<div><b>{E(h["big"])}</b>{("<span>" + "<br>".join(E(x) for x in h["small"].split(chr(10))) + "</span>") if h.get("small") else ""}</div>' for h in cs["highlights"]) + '</div>') if cs.get("highlights") else ""
     intro_html = (f'''<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{E(b)}</p>" for b in cs["body"])}{hl_html}</div></section>''' if cs.get("lead") else "")
     desc = cs.get("lead") or next((m.get("body") for m in cs["modules"] if m.get("body")), p["client"])
     page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, desc, noindex=hidden,
