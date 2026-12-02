@@ -8,7 +8,10 @@
     "We turned that diversity into the idea itself, inviting travelers to curate their own “collection” and build a vacation tailored to them.",
     "To break through a category full of predictable beach imagery, we introduced a distinctive tablescape system. Elevated, tactile, and modular, it allowed experiences, activities, and moments to be artfully arranged and recombined, signaling both variety and refinement at a glance. Built around key brand pillars, the campaign flexed seamlessly across audiences and individual cities, while maintaining a consistent visual language across all media. The campaign won a Silver Adrian Award for Best DMO Campaign."
   ],
-  "productionCredit": [],
+  "productionCredit": [
+    "Photographer: Sonya Revell",
+    "Photographer: Ian Jacob"
+  ],
   "modules": [
     {
       "type": "centerimg",
@@ -26,6 +29,18 @@
           "alt": ""
         },
         {
+          "src": "img/palm/westpalmbeach.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/boyntonbeach.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/palm/wellington.webp",
+          "alt": ""
+        },
+        {
           "src": "img/palm/sports2.webp",
           "alt": ""
         },
@@ -39,18 +54,6 @@
         },
         {
           "src": "img/palm/palmbeach.webp",
-          "alt": ""
-        },
-        {
-          "src": "img/palm/westpalmbeach.webp",
-          "alt": ""
-        },
-        {
-          "src": "img/palm/boyntonbeach.webp",
-          "alt": ""
-        },
-        {
-          "src": "img/palm/wellington.webp",
           "alt": ""
         },
         {

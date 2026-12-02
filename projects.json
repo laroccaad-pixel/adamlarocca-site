@@ -565,7 +565,10 @@
         "body": ""
       }
     ],
-    "productionCredit": [],
+    "productionCredit": [
+      "Photographer: Sonya Revell",
+      "Photographer: Ian Jacob"
+    ],
     "awards": [
       "Adrian Award: Best DMO Campaign, Silver"
     ],
@@ -574,7 +577,9 @@
       "Creative Director: Adam LaRocca",
       "Senior Designer: Marie Roberts",
       "Senior Copywriter: Matt Johnson",
-      "Art Director: Emily Bernstein"
+      "Art Director: Emily Bernstein",
+      "Content Director: Eric Vaughn",
+      "Cinematographer: Luke Liles"
     ],
     "source": "larocca2"
   },
