@@ -11,9 +11,11 @@
   "modules": [
     {
       "type": "centerimg",
-      "src": "img/palm/bocaraton.webp",
-      "width": 613,
-      "alt": "Print: Boca Raton"
+      "width": 460,
+      "srcs": [
+        "img/palm/bocaraton.webp",
+        "img/palm/jupiter-junobeach.webp"
+      ]
     },
     {
       "type": "flipgrid",
@@ -37,10 +39,6 @@
       "items": [
         {
           "src": "img/palm/shopping2.webp",
-          "alt": ""
-        },
-        {
-          "src": "img/palm/jupiter-junobeach.webp",
           "alt": ""
         },
         {
@@ -107,7 +105,7 @@
       "noun": "print ads",
       "center": true,
       "start": 1,
-      "size": 613,
+      "size": 460,
       "aspect": "1517/2000"
     },
     {

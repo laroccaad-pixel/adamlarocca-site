@@ -184,7 +184,8 @@ def module(m, pre):
         tiles = "".join(film_tile(i, pre, small=True) for i in m["items"])
         return f'<div class="vgrid cols-{m.get("cols",3)}">{tiles}</div>'
     if t == "centerimg":
-        return f'<figure class="centerimg" style="--cw:{m["width"]}px"><img src="{pre}{m["src"]}" alt="{E(m.get("alt",""))}" loading="lazy"></figure>'
+        srcs = m.get("srcs") or [m["src"]]
+        return f'<div class="centerimgs" style="--cw:{m["width"]}px">' + "".join(f'<figure class="centerimg"><img src="{pre}{x}" alt="" loading="lazy"></figure>' for x in srcs) + "</div>"
     if t == "bannerrow":
         return '<div class="bannerrow">' + "".join(f'<img src="{pre}{x}" alt="Banner ad" width="300" height="250" loading="lazy">' for x in m["items"]) + "</div>"
     if t == "flipgrid":
