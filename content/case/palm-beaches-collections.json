@@ -5,7 +5,7 @@
   "lead": "The Palm Beaches is one of the most diverse destinations in the country, spanning 39 cities and offering everything from family travel to wellness, nature, and luxury.",
   "body": [
     "We turned that diversity into the idea itself, inviting travelers to curate their own “collection” and build a vacation tailored to them.",
-    "To break through a category full of predictable beach imagery, we introduced a distinctive tablescape system. Elevated, tactile, and modular, it allowed experiences, activities, and moments to be artfully arranged and recombined, signaling both variety and refinement at a glance. Built around key brand pillars, the campaign flexed seamlessly across audiences and individual cities, while maintaining a consistent visual language across all media. The campaign earned an Adrian Award."
+    "To break through a category full of predictable beach imagery, we introduced a distinctive tablescape system. Elevated, tactile, and modular, it allowed experiences, activities, and moments to be artfully arranged and recombined, signaling both variety and refinement at a glance. Built around key brand pillars, the campaign flexed seamlessly across audiences and individual cities, while maintaining a consistent visual language across all media. The campaign won a Silver Adrian Award for Best DMO Campaign."
   ],
   "productionCredit": [],
   "modules": [
@@ -107,7 +107,11 @@
           "alt": ""
         }
       ],
-      "noun": "print ads"
+      "noun": "print ads",
+      "center": true,
+      "start": 1,
+      "size": 460,
+      "aspect": "1517/2000"
     },
     {
       "type": "section",
