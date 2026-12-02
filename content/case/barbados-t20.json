@@ -1,6 +1,7 @@
 {
   "hero": {
-    "image": "img/barbados/oohmockup.webp"
+    "video": "video/barbados-hero.mp4",
+    "poster": "img/barbados/poster-hero.webp"
   },
   "lead": "Cricket is one of the most watched sports in the world, and Barbados is one of its most desirable destinations.",
   "body": [
@@ -20,11 +21,10 @@
       "layout": "natural",
       "items": [
         {
-          "src": "img/barbados/printgrid2.webp",
+          "src": "img/barbados/printgrid3.webp",
           "alt": ""
         }
-      ],
-      "pad": true
+      ]
     },
     {
       "type": "images",
@@ -41,18 +41,17 @@
       "layout": "natural",
       "items": [
         {
-          "src": "img/barbados/banners2.webp",
+          "src": "img/barbados/banners3.webp",
           "alt": ""
         }
-      ],
-      "pad": true
+      ]
     },
     {
       "type": "images",
       "layout": "natural",
       "items": [
         {
-          "src": "img/barbados/carousel2.webp",
+          "src": "img/barbados/social-carousel.webp",
           "alt": ""
         }
       ]
@@ -73,5 +72,6 @@
       "big": "Magellan Award",
       "small": "Destination Marketing\nCampaign: Gold"
     }
-  ]
+  ],
+  "recognition": "Magellan Award Winner"
 }
