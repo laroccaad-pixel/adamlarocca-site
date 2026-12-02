@@ -413,7 +413,7 @@ main > .cs-section:first-child{padding-top:clamp(72px,14vh,160px)}
 .centerimgs{display:flex;justify-content:center;gap:var(--gap);margin-bottom:var(--gap)}
 .centerimg{flex:0 1 var(--cw);margin:0;border-radius:4px;overflow:hidden}
 .centerimg img{display:block;width:100%;height:auto}
-.hl{display:flex;flex-wrap:wrap;gap:24px 48px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,200,61,.5)}
+.hl{display:flex;flex-wrap:wrap;gap:20px 32px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,200,61,.5)}
 .hl div{display:flex;flex-direction:column;gap:8px}
-.hl b{font-family:var(--display);font-weight:800;font-size:clamp(36px,3.2vw,48px);line-height:1;color:var(--sun);white-space:nowrap}
-.hl span{color:var(--soft);font-size:15px;line-height:1.4;white-space:nowrap}
+.hl b{font-family:var(--display);font-weight:800;font-size:clamp(26px,2.1vw,32px);line-height:1;color:var(--sun);white-space:nowrap}
+.hl span{color:var(--soft);font-size:14px;line-height:1.4;white-space:nowrap}
