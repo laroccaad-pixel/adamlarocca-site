@@ -83,5 +83,20 @@
   "productionCredit": [
     "Directors: The Director Brothers",
     "Production Partner: Bullitt"
-  ]
+  ],
+  "highlights": [
+    {
+      "big": "7.1M Views",
+      "small": "on YouTube"
+    },
+    {
+      "big": "138% Lift",
+      "small": "in social-driven site traffic"
+    },
+    {
+      "big": "ADDY Award",
+      "small": "Silver"
+    }
+  ],
+  "recognition": "ADDY Award Winner"
 }
