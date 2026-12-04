@@ -123,5 +123,24 @@
         }
       ]
     }
-  ]
+  ],
+  "highlights": [
+    {
+      "big": "10.6M",
+      "small": "visitors and $5.7B in spending\nin record launch year"
+    },
+    {
+      "big": "55% Lift",
+      "small": "in unique website visitors"
+    },
+    {
+      "big": "Magellan Awards",
+      "small": "2x Gold: TV and Campaign\nSilver: Anamorphic Billboard"
+    },
+    {
+      "big": "Flagler Awards",
+      "small": "TV: Silver\nRadio: Silver"
+    }
+  ],
+  "recognition": "Flagler and Magellan Award Winner"
 }
