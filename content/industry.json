@@ -1,116 +1,118 @@
 [
-  {
-    "slug": "healthfinance",
-    "title": "Adam LaRocca, Creative Director: Healthcare & Finance",
-    "items": [
-      "chp-get-going",
-      "bayer-animal-health",
-      "azdhs-tobacco-cessation",
-      "lincoln-financial",
-      "nba-sba-napkins"
-    ],
-    "hero": {
-      "image": "img/chp/hero-home.webp"
-    },
-    "band": {
-      "title": "Healthcare, Pharma & Finance Brand Experience",
-      "groups": [
-        {
-          "title": "Healthcare / Pharma",
-          "brands": [
-            "Bayer Animal Health",
-            "FSU Health",
-            "Capital Health Plan",
-            "Essilor",
-            "Blue Cross Blue Shield of AZ",
-            "AZ Department of Health Services",
-            "Tampa General Hospital (TGH)",
-            "Tallahassee Memorial HealthCare (TMH)",
-            "RBOI Institute"
-          ]
-        },
-        {
-          "title": "Financial",
-          "brands": [
-            "Lincoln Financial",
-            "H&R Block",
-            "National Bank of Arizona",
-            "First Federal Bank",
-            "Capital City Bank",
-            "C&N Bank",
-            "MidSouth Bank"
-          ]
-        }
-      ]
-    },
-    "tagline": "Making wellness and finance <span class=\"nw\">feel human.</span>",
-    "foot": "Let’s help people<br>feel good."
+ {
+  "slug": "healthfinance",
+  "title": "Adam LaRocca, Creative Director: Healthcare & Finance",
+  "items": [
+   "chp-get-going",
+   "bayer-animal-health",
+   "azdhs-tobacco-cessation",
+   "lincoln-financial",
+   "nba-sba-napkins"
+  ],
+  "hero": {
+   "video": "video/seresto-hero.mp4",
+   "poster": "img/bayer/poster-hero.webp",
+   "playing": "Now playing: Bayer, Seresto"
   },
-  {
-    "slug": "tourismtravel",
-    "title": "Adam LaRocca, Creative Director: Tourism & Travel",
-    "items": [
-      "belize-no-barriers-reef",
-      "barbados-t20",
-      "palm-beaches-collections",
-      "rhode-island-all-that",
-      "daytona-beach-on",
-      "belize-grab-life",
-      "lhw-iltm-cannes",
-      "belize-reef-with-a-beef",
-      "hertz-extra-miler",
-      "thrifty-just-right"
-    ],
-    "hero": {
-      "video": "video/hero-ri.mp4",
-      "poster": "img/rhode-island.webp",
-      "playing": "Now playing: Rhode Island, All That"
+  "band": {
+   "title": "Healthcare, Pharma & Finance Brand Experience",
+   "groups": [
+    {
+     "title": "Healthcare / Pharma",
+     "brands": [
+      "Bayer Animal Health",
+      "FSU Health",
+      "Capital Health Plan",
+      "Essilor",
+      "Blue Cross Blue Shield of AZ",
+      "AZ Department of Health Services",
+      "Tampa General Hospital (TGH)",
+      "Tallahassee Memorial HealthCare (TMH)",
+      "RBOI Institute"
+     ]
     },
-    "tagline": "Uncover the feeling that makes them <span class=\"nw\">want to go.</span>",
-    "foot": "Let’s make people<br>want to see you.",
-    "band": {
-      "title": "Tourism, Hospitality & Travel Brand Experience",
-      "groups": [
-        {
-          "title": "Tourism",
-          "brands": [
-            "Belize",
-            "Barbados",
-            "Bermuda",
-            "Las Vegas",
-            "The Palm Beaches",
-            "Rhode Island",
-            "Arizona",
-            "Daytona Beach",
-            "Visit Central Florida",
-            "Visit Tampa Bay",
-            "Saint Lucia",
-            "Bryce Canyon",
-            "South Padre Island",
-            "NC’s Crystal Coast"
-          ]
-        },
-        {
-          "title": "Hospitality",
-          "brands": [
-            "Leading Hotels of the World",
-            "Marriott",
-            "Ritz-Carlton Grand Cayman",
-            "Renaissance Aruba",
-            "Renaissance Curacao",
-            "VidantaWorld",
-            "Aurora Anguilla Resort"
-          ]
-        },
-        {
-          "title": "Travel",
-          "brands": [
-            "Hertz",
-            "Dollar",
-            "Thrifty"
-          ]
-        }
-      ]
+    {
+     "title": "Financial",
+     "brands": [
+      "Lincoln Financial",
+      "H&R Block",
+      "National Bank of Arizona",
+      "First Federal Bank",
+      "Capital City Bank",
+      "C&N Bank",
+      "MidSouth Bank"
+     ]
     }
+   ]
+  },
+  "tagline": "Making wellness and finance <span class=\"nw\">feel human.</span>",
+  "foot": "Let’s help people<br>feel good."
+ },
+ {
+  "slug": "tourismtravel",
+  "title": "Adam LaRocca, Creative Director: Tourism & Travel",
+  "items": [
+   "belize-no-barriers-reef",
+   "barbados-t20",
+   "palm-beaches-collections",
+   "rhode-island-all-that",
+   "daytona-beach-on",
+   "belize-grab-life",
+   "lhw-iltm-cannes",
+   "belize-reef-with-a-beef",
+   "hertz-extra-miler",
+   "thrifty-just-right"
+  ],
+  "hero": {
+   "video": "video/hero-ri.mp4",
+   "poster": "img/rhode-island.webp",
+   "playing": "Now playing: Rhode Island, All That"
+  },
+  "tagline": "Uncover the feeling that makes them <span class=\"nw\">want to go.</span>",
+  "foot": "Let’s make people<br>want to see you.",
+  "band": {
+   "title": "Tourism, Hospitality & Travel Brand Experience",
+   "groups": [
+    {
+     "title": "Tourism",
+     "brands": [
+      "Belize",
+      "Barbados",
+      "Bermuda",
+      "Las Vegas",
+      "The Palm Beaches",
+      "Rhode Island",
+      "Arizona",
+      "Daytona Beach",
+      "Visit Central Florida",
+      "Visit Tampa Bay",
+      "Saint Lucia",
+      "Bryce Canyon",
+      "South Padre Island",
+      "NC’s Crystal Coast"
+     ]
+    },
+    {
+     "title": "Hospitality",
+     "brands": [
+      "Leading Hotels of the World",
+      "Marriott",
+      "Ritz-Carlton Grand Cayman",
+      "Renaissance Aruba",
+      "Renaissance Curacao",
+      "VidantaWorld",
+      "Aurora Anguilla Resort"
+     ]
+    },
+    {
+     "title": "Travel",
+     "brands": [
+      "Hertz",
+      "Dollar",
+      "Thrifty"
+     ]
+    }
+   ]
   }
+ }
 ]
