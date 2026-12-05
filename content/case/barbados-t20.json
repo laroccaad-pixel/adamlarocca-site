@@ -69,9 +69,18 @@
   ],
   "highlights": [
     {
+      "big": "41%",
+      "small": "of World Cup attendees\nwere first-time visitors"
+    },
+    {
+      "big": "2x",
+      "small": "as many US visitors as UK during the\ntournament. The UK has led for 30 years."
+    },
+    {
       "big": "Magellan Award",
       "small": "Destination Marketing\nCampaign: Gold"
     }
   ],
-  "recognition": "Magellan Award Winner"
+  "recognition": "Magellan Award Winner",
+  "hl_grid": true
 }
