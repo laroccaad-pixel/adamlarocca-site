@@ -419,6 +419,11 @@ main > .cs-section:first-child{padding-top:clamp(72px,14vh,160px)}
 .hl span{color:var(--soft);font-size:14px;line-height:1.4;white-space:nowrap}
 .hl.hl-grid{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start;gap:24px 48px}
 @media (max-width:600px){.hl.hl-grid{grid-template-columns:1fr}}
+.pq{margin:28px 0 0;padding-top:24px;border-top:1px solid rgba(255,200,61,.5)}
+.pq blockquote{margin:0;font-size:clamp(20px,1.7vw,24px);line-height:1.4;color:var(--paper);font-weight:500}
+.pq figcaption{margin-top:14px;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.4}
+.pq figcaption b{color:var(--sun);font-weight:700;letter-spacing:.02em}
+.pq figcaption span{color:var(--soft)}
 .phone-top img{display:block;width:100%;height:auto}
 .phone-top.phone-full{padding:9px;border-radius:44px;border-bottom:1px solid rgba(243,245,248,.15);-webkit-mask-image:none;mask-image:none}
 .phone-top.phone-full .screen{border-radius:35px;padding:44px 0 30px;background:#fff}

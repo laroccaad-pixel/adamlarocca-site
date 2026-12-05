@@ -345,6 +345,9 @@ def build_case(p, nxt, hidden=False, home_file="index.html", outdir="work", all_
     hero_media = (f'<video src="{pre}{hero["video"]}" poster="{pre}{hero["poster"]}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
                   if hero.get("video") else f'<img src="{"" if hero["image"].startswith("http") else pre}{hero["image"]}" alt="" fetchpriority="high">')
     hl_html = hl_block(cs.get("highlights"), cs.get("hl_grid"))
+    q = cs.get("quote")
+    if q:
+        hl_html += f'<figure class="pq"><blockquote>&ldquo;{EM(q["text"])}&rdquo;</blockquote><figcaption><b>{E(q["name"])}</b>{("<span>" + E(q["title"]) + "</span>") if q.get("title") else ""}</figcaption></figure>'
     intro_html = (f'''<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{EM(b)}</p>" for b in cs["body"])}{hl_html}</div></section>''' if cs.get("lead") else "")
     desc = cs.get("lead") or next((m.get("body") for m in cs["modules"] if m.get("body")), p["client"])
     page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, desc, noindex=hidden,
