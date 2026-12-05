@@ -142,5 +142,6 @@
       "small": "TV: Silver\nRadio: Silver"
     }
   ],
-  "recognition": "Magellan and Flagler Award Winner"
+  "recognition": "Magellan and Flagler Award Winner",
+  "hl_grid": true
 }
