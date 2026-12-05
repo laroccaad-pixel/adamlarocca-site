@@ -1,5 +1,6 @@
-import os
 #!/usr/bin/env python3
+import re
+import os
 """Builds the static site from content/.
    content/projects.json  -> homepage list (visible + order control what shows)
    content/case/<slug>.json -> site/work/<slug>.html
@@ -9,6 +10,8 @@ import json, html, os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
 E = html.escape
+def EM(s):
+    return re.sub(r"\*([^*\n]+)\*", r"<em>\1</em>", E(s))
 
 projects = json.load(open(os.path.join(ROOT, "projects.json")))
 cards = json.load(open(os.path.join(ROOT, "content", "cards.json")))
@@ -21,7 +24,7 @@ SITE_URL = "https://adamlarocca.com"
 
 def head(title, pre, desc, noindex=False, og_img=None, path=""):
     robots = '<meta name="robots" content="noindex,nofollow">\n' if noindex else ''
-    desc = desc.replace("\n", " ")
+    desc = desc.replace("\n", " ").replace("*", "")
     icons = (f'<link rel="icon" href="{pre}favicon.ico" sizes="any"><link rel="icon" type="image/png" href="{pre}favicon-32.png">'
              f'<link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">\n')
     og = (f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}">'
@@ -124,7 +127,7 @@ def build_home(items=None, tagline='Forging connections between people <span cla
   <figure class="portrait"><img src="img/headshot.webp" alt="Adam LaRocca" loading="lazy"></figure>
   <div>
     <h2 class="display">Simple ideas. Just need the feels.</h2>
-    {"".join(f"<p>{E(p)}</p>" for p in about[1:])}
+    {"".join(f"<p>{EM(p)}</p>" for p in about[1:])}
     <p><a href="LaRocca_Resume.pdf" target="_blank" rel="noopener" style="color:var(--sun);border-bottom:1px solid var(--sun)">Download Resumé (PDF)</a></p>
     <div class="chips"><span>Cannes Lions</span><span>The One Show</span><span>Effies</span><span>Clios</span><span>Webbys</span><span>Graphis</span></div>
     <div class="chips chips-sub"><span>B2B ACE Awards</span><span>Adrian Awards</span><span>Magellan Awards</span><span>Flagler Awards</span></div>
@@ -184,7 +187,7 @@ def module(m, pre):
     if t == "section":
         credit = f'<p class="cs-credit-line">{E(m["credit"])}</p>' if m.get("credit") else ""
         hl = hl_block(m.get("highlights"))
-        body = f'<div><p>{E(m["body"])}</p>{credit}{hl}</div>' if m.get("body") else f"<div>{credit}{hl}</div>"
+        body = f'<div><p>{EM(m["body"])}</p>{credit}{hl}</div>' if m.get("body") else f"<div>{credit}{hl}</div>"
         return f'<div class="cs-section-head"><h2 class="display{' long' if max(len(w) for w in m['title'].split()) > 13 else ''}">{E(m["title"]).replace("-", "\u2011")}</h2>{body}</div>'
     if t == "videos" and m.get("phone"):
         return phones(m["items"], pre)
@@ -342,7 +345,7 @@ def build_case(p, nxt, hidden=False, home_file="index.html", outdir="work", all_
     hero_media = (f'<video src="{pre}{hero["video"]}" poster="{pre}{hero["poster"]}" autoplay muted loop playsinline data-loop aria-hidden="true"></video>'
                   if hero.get("video") else f'<img src="{"" if hero["image"].startswith("http") else pre}{hero["image"]}" alt="" fetchpriority="high">')
     hl_html = hl_block(cs.get("highlights"), cs.get("hl_grid"))
-    intro_html = (f'''<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{E(b)}</p>" for b in cs["body"])}{hl_html}</div></section>''' if cs.get("lead") else "")
+    intro_html = (f'''<section class="cs-intro"><p class="lead{' long' if len(cs['lead']) > 70 else ''}">{E(cs["lead"]).replace(chr(10), "<br>")}</p><div class="body">{"".join(f"<p>{EM(b)}</p>" for b in cs["body"])}{hl_html}</div></section>''' if cs.get("lead") else "")
     desc = cs.get("lead") or next((m.get("body") for m in cs["modules"] if m.get("body")), p["client"])
     page = head(f'{p["client"]}: {p["title"]}. Adam LaRocca', pre, desc, noindex=hidden,
                 og_img=(f'img/og/{p["slug"]}.jpg' if os.path.exists(f'site/img/og/{p["slug"]}.jpg') else None), path=f'work/{p["slug"]}') + nav(pre, "work", home_file) + f'''
