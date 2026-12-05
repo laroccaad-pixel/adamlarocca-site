@@ -161,5 +161,24 @@
   "productionCredit": [
     "Directors: Chris Riehl & Christopher Leone",
     "Production Partner: Motion Theory"
-  ]
+  ],
+  "highlights": [
+    {
+      "big": "Most Viewed",
+      "small": "campaign in Gatorade history,\nwith 38M+ video views"
+    },
+    {
+      "big": "51,000+",
+      "small": "teen and pro athlete submissions"
+    },
+    {
+      "big": "80%",
+      "small": "brand recall among teen athletes, plus\na 20-pt lift in Instagram ad recall"
+    },
+    {
+      "big": "Shortlisted",
+      "small": "Cannes Lions and Clio Awards"
+    }
+  ],
+  "recognition": "Cannes Lions Shortlist\nClio Shortlist"
 }
