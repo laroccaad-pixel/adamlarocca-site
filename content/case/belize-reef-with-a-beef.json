@@ -32,11 +32,6 @@
       ]
     },
     {
-      "type": "film",
-      "title": "Reef with a Beef",
-      "src": "https://www.youtube.com/embed/ghL8g7KO4j8?rel=0"
-    },
-    {
       "type": "loops",
       "phone": true,
       "cols": 3,
@@ -47,6 +42,11 @@
       ],
       "full": true,
       "space": 2
+    },
+    {
+      "type": "film",
+      "title": "Reef with a Beef",
+      "src": "https://www.youtube.com/embed/ghL8g7KO4j8?rel=0"
     },
     {
       "type": "rail",
