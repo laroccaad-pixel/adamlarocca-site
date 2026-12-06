@@ -22,16 +22,6 @@
       "pull": "half"
     },
     {
-      "type": "images",
-      "layout": "natural",
-      "items": [
-        {
-          "src": "img/reef/picstrip.webp",
-          "alt": ""
-        }
-      ]
-    },
-    {
       "type": "loops",
       "phone": true,
       "cols": 3,
@@ -42,6 +32,16 @@
       ],
       "full": true,
       "space": 2
+    },
+    {
+      "type": "images",
+      "layout": "natural",
+      "items": [
+        {
+          "src": "img/reef/picstrip.webp",
+          "alt": ""
+        }
+      ]
     },
     {
       "type": "film",
