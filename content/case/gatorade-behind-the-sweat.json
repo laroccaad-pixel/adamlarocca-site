@@ -181,6 +181,27 @@
     }
   ],
   "productionCredit": [
-    "Director: Jake Oleson"
-  ]
+    "Director: Jake Oleson",
+    "Production Partner: Acres New York",
+    "Editorial and Effects: Digital Domain"
+  ],
+  "highlights": [
+    {
+      "big": "2.3M",
+      "small": "video views"
+    },
+    {
+      "big": "46M+",
+      "small": "impressions across Facebook,\nTwitter and rich media"
+    },
+    {
+      "big": "Webby Honoree",
+      "small": "VR: Cinematic"
+    },
+    {
+      "big": "National ADDY",
+      "small": "Silver: Integrated Campaign"
+    }
+  ],
+  "hl_grid": true
 }
