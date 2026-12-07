@@ -43,5 +43,15 @@
       ]
     }
   ],
-  "productionCredit": ""
+  "productionCredit": "",
+  "highlights": [
+    {
+      "big": "The One Show",
+      "small": "Consumer Newspaper: Merit"
+    },
+    {
+      "big": "Graphis",
+      "small": "Advertising Annual: Gold"
+    }
+  ]
 }
