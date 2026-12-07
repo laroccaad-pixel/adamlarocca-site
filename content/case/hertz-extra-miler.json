@@ -9,11 +9,6 @@
   ],
   "modules": [
     {
-      "type": "section",
-      "title": "Extra Miler Campaign",
-      "body": ""
-    },
-    {
       "type": "film",
       "title": "Extra Miler",
       "src": "https://www.youtube.com/embed/4PSPTU9cjAs?rel=0"
