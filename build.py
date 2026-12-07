@@ -187,7 +187,7 @@ def module(m, pre):
     if t == "section":
         credit = f'<p class="cs-credit-line">{E(m["credit"])}</p>' if m.get("credit") else ""
         hl = hl_block(m.get("highlights"))
-        body = f'<div><p>{EM(m["body"])}</p>{credit}{hl}</div>' if m.get("body") else f"<div>{credit}{hl}</div>"
+        body = f'<div>{"".join(f"<p>{EM(x.strip())}</p>" for x in m["body"].split(chr(10)*2) if x.strip())}{credit}{hl}</div>' if m.get("body") else f"<div>{credit}{hl}</div>"
         return f'<div class="cs-section-head"><h2 class="display{' long' if max(len(w) for w in m['title'].split()) > 13 else ''}">{E(m["title"]).replace("-", "\u2011")}</h2>{body}</div>'
     if t == "videos" and m.get("phone"):
         return phones(m["items"], pre)
