@@ -101,6 +101,13 @@
       ]
     },
     {
+      "type": "loop",
+      "layout": "natural",
+      "src": "video/lhw-screens.mp4",
+      "poster": "img/lhw/screens-poster.webp",
+      "alt": "Animated LHW Pavilion screens"
+    },
+    {
       "type": "images",
       "layout": "trio",
       "items": [
